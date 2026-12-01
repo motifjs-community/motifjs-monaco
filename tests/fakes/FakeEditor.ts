@@ -15,14 +15,42 @@ export class FakeEditor {
   selection: { start: number; end: number } | 'all' = { start: 0, end: 0 };
   private readonly focusListeners = new Set<() => void>();
 
+  /** The places the user was in, given back to the editor in order (`restoreViewState`). */
+  readonly restored: unknown[] = [];
+  private readonly contentListeners = new Set<() => void>();
+  private readonly heard = new WeakSet<FakeModel>();
+
   constructor(element: HTMLElement, options: Record<string, unknown>) {
     this.element = element;
     this.options = { ...options };
-    this.model = new FakeModel(String(options.value ?? ''), String(options.language ?? 'plaintext'));
+    this.model = (options.model as FakeModel | undefined) ?? new FakeModel(String(options.value ?? ''), String(options.language ?? 'plaintext'));
+    this.hear(this.model);
   }
 
   getModel(): FakeModel {
     return this.model;
+  }
+
+  /** Shows another text; the editor hears only the text it shows. */
+  setModel(model: FakeModel): void {
+    this.model = model;
+    this.hear(model);
+  }
+
+  saveViewState(): { of: string } {
+    return { of: String(this.model.uri) };
+  }
+
+  restoreViewState(state: unknown): void {
+    this.restored.push(state);
+  }
+
+  private hear(model: FakeModel): void {
+    if (this.heard.has(model)) return;
+    this.heard.add(model);
+    model.onChange(() => {
+      if (this.model === model) for (const listener of [...this.contentListeners]) listener();
+    });
   }
 
   getValue(): string {
@@ -34,7 +62,7 @@ export class FakeEditor {
   }
 
   onDidChangeModelContent(listener: () => void): void {
-    this.model.onChange(listener);
+    this.contentListeners.add(listener);
   }
 
   onDidFocusEditorText(listener: () => void): void {

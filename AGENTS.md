@@ -46,6 +46,10 @@ Full rules: <https://motifjs.com/llms.txt>
 - **The value is written into the engine only when it differs**, as one edit between two undo stops
   (`pushStackElement`), and the change the engine then reports is not committed (`writing`). The user's typing goes
   through `commit()`, which stores, writes `x-model` and reports.
+- **With a `path`, a value is not written at once.** A path and a value changed together reach the field one after
+  the other, in either order: both wait for the end of the turn (`queueText`), then the text of the path is shown
+  and the value goes into it. Written at once, the new document's text would land in the old one. What the user
+  typed is not a value given (`committing`); when only the path changes, the field takes the document's text.
 - **The editor is created in `onMounted`**, when the field is in a document: the engine measures its host. The load is
   awaited with `this.using`, so an engine that arrives after dispose makes no editor.
 - **The engine's editor and its model are disposed with the field** (`motif.setDisposable`).

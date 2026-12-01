@@ -261,6 +261,112 @@ describe('MonacoEditor', () => {
     expect(monaco.markerListeners.size).toBe(0);
   });
 
+  it('shows the text of a path, in the language the engine tells from it', async () => {
+    const field = await place(new MonacoEditor({ path: 'src/orders.ts', value: 'export const a = 1;' }));
+    const model = monaco.last.model;
+    expect(String(model.uri)).toBe('file:///src/orders.ts');
+    expect([model.getValue(), model.language]).toEqual(['export const a = 1;', 'typescript']);
+    expect(field.language).toBe('typescript');
+    expect(monaco.last.options.model).toBe(model);
+  });
+
+  it('keeps a text per path: each with its own content, undo history and place', async () => {
+    const files = reactive([
+      { path: 'a.sql', text: 'select 1' },
+      { path: 'b.json', text: '{}' },
+    ]);
+    const state = reactive({ active: 0 });
+    const field = await place((<MonacoEditor path={() => files[state.active].path} value={() => files[state.active].text} onValueChanged={(e) => e.byUser && (files[state.active].text = e.value)} />) as MonacoEditor);
+    const editor = monaco.last;
+    const a = editor.model;
+    a.change('select 2');
+    await settled();
+    expect(files[0].text).toBe('select 2');
+
+    state.active = 1;
+    await settled();
+    const b = editor.model;
+    expect(b).not.toBe(a);
+    expect([String(b.uri), b.getValue(), b.language]).toEqual(['file:///b.json', '{}', 'json']);
+    // The first text is as the user left it: nothing was written into it on the way out.
+    expect([a.getValue(), a.writes, a.sets]).toEqual(['select 2', 0, 0]);
+    expect(field.value).toBe('{}');
+
+    state.active = 0;
+    await settled();
+    expect(editor.model).toBe(a);
+    expect(a.writes).toBe(0);
+    expect(editor.restored).toEqual([null, { of: 'file:///a.sql' }]);
+    expect(field.value).toBe('select 2');
+  });
+
+  it('does not write one document’s text into another when the value arrives before the path', async () => {
+    const field = await place(new MonacoEditor({ path: 'a.sql', value: 'select 1' }));
+    const editor = monaco.last;
+    const a = editor.model;
+    field.value = '{}';
+    field.path = 'b.json';
+    await settled();
+    expect([a.getValue(), a.writes]).toEqual(['select 1', 0]);
+    expect(editor.model.getValue()).toBe('{}');
+  });
+
+  it('takes the text of a document as its value when only the path changes', async () => {
+    const changes: [string, boolean][] = [];
+    const field = await place(new MonacoEditor({ path: 'a.sql', value: 'select 1', onValueChanged: (e) => changes.push([e.value, e.byUser]) }));
+    const editor = monaco.last;
+    field.path = 'b.sql';
+    await settled();
+    // A new document starts from the value there was.
+    expect(editor.model.getValue()).toBe('select 1');
+    editor.model.change('select 2');
+    field.path = 'a.sql';
+    await settled();
+    expect(field.value).toBe('select 1');
+    field.path = 'b.sql';
+    await settled();
+    expect(field.value).toBe('select 2');
+    expect(changes).toEqual([['select 2', true], ['select 1', false], ['select 2', false]]);
+    expect(monaco.models.every((model) => model.writes === 0)).toBe(true);
+  });
+
+  it('uses a text the engine already has under the path, and leaves it when it goes', async () => {
+    const shared = monaco.editor.createModel('shared', 'sql', monaco.Uri.file('shared.sql'));
+    const field = await place(new MonacoEditor({ path: 'shared.sql' }));
+    expect(monaco.last.model).toBe(shared);
+    expect(field.value).toBe('shared');
+    field.path = 'own.sql';
+    await settled();
+    const own = monaco.last.model;
+    await field.dispose();
+    expect([shared.disposed, own.disposed]).toEqual([false, true]);
+  });
+
+  it('closes the text of a path it made, and not the one it shows', async () => {
+    const field = await place(new MonacoEditor({ path: 'a.sql', value: 'a' }));
+    const a = monaco.last.model;
+    field.path = 'b.sql';
+    await settled();
+    const b = monaco.last.model;
+    field.closePath('b.sql');
+    expect(b.disposed).toBe(false);
+    field.closePath('a.sql');
+    expect(a.disposed).toBe(true);
+    field.path = 'a.sql';
+    await settled();
+    // Closed, the path starts again as a new text.
+    expect(monaco.last.model).not.toBe(a);
+    expect(monaco.last.restored[monaco.last.restored.length - 1]).toBeNull();
+  });
+
+  it('sets the markers given on the text shown', async () => {
+    const field = await place(new MonacoEditor({ path: 'a.sql', value: 'x', markers: [{ message: 'Bad', startLineNumber: 1 }] }));
+    expect(monaco.markers.map((marker) => marker.address)).toEqual(['file:///a.sql']);
+    field.path = 'b.sql';
+    await settled();
+    expect(monaco.markers.map((marker) => marker.address)).toEqual(['file:///a.sql', 'file:///b.sql']);
+  });
+
   it('says whether the text has focus', async () => {
     const field = await place(new MonacoEditor());
     expect(field.focused).toBe(false);

@@ -26,7 +26,9 @@ export default async ({ page, base, check }) => {
 
   await press('Clear its answer');
   await says('1 problem(s)');
-  check('markers taken back are gone from the text', (await host.locator('.squiggly-warning').count()) === 0);
+  // The engine takes the underline away with a later frame.
+  await page.waitForFunction((el) => !el.querySelector('.squiggly-warning'), await host.elementHandle());
+  check('markers taken back are gone from the text', true);
 
   // A valid text: the service takes its problem back.
   await host.locator('.view-lines').click();

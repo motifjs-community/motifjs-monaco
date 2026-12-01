@@ -5,6 +5,7 @@ import { PAGES, type PageId } from './pages';
 const LOAD: Record<PageId, () => Promise<unknown>> = {
   home: () => import('../pages/home/HomePage'),
   'monaco-editor': () => import('../pages/monaco-editor/MonacoEditorPage'),
+  documents: () => import('../pages/documents/DocumentsPage'),
   diff: () => import('../pages/diff/DiffPage'),
   options: () => import('../pages/options/OptionsPage'),
   commands: () => import('../pages/commands/CommandsPage'),

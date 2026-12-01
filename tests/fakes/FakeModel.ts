@@ -13,9 +13,14 @@ export class FakeModel {
   private text: string;
   private readonly listeners = new Set<() => void>();
 
-  constructor(text: string, language: string) {
+  constructor(text: string, language: string, address?: string) {
     this.text = text;
     this.language = language;
+    if (address) this.uri.text = address;
+  }
+
+  getLanguageId(): string {
+    return this.language;
   }
 
   getValue(): string {

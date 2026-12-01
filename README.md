@@ -100,6 +100,7 @@ alone: a language the app has not registered itself is then shown as plain text.
 | `onEditorCreated` | event | Once, with the engine's editor and its API: the place to add actions, keys and providers |
 | `editor`, `monaco`, `focused` | properties | The engine's editor and API (`null` until loaded); whether the text has focus |
 | `format()`, `insertText()`, `selectAll()`, `undo()`, `redo()`, `runAction()`, `whenReady()` | methods | What an app's own toolbar calls |
+| `path`, `closePath()` | prop, method | One editor for several documents: a text per path, each with its own undo history and place |
 | `markers`, `problems`, `onProblemsChanged` | prop, property, event | The places the app marks as errors or warnings; every marker the text carries, the language services' too |
 | `MonacoDiffEditor` | class component | Two texts and what differs between them: `original`, and the value the user edits |
 | `originalLabel`, `sideBySide`, `onDiffUpdated`, `changeCount`, `goToNextChange()`, `goToPreviousChange()` | diff members | The name of the original text, the layout, the number of changes and moving between them |

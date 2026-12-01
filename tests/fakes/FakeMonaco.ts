@@ -3,6 +3,17 @@ import { FakeDiffEditor } from './FakeDiffEditor';
 import { FakeEditor } from './FakeEditor';
 import { FakeModel } from './FakeModel';
 
+const LANGUAGES: Record<string, string> = { ts: 'typescript', js: 'javascript', json: 'json', sql: 'sql', css: 'css' };
+
+/** The language the engine tells from the extension of a path. */
+function languageOf(path: string): string {
+  return LANGUAGES[path.split('.').pop() ?? ''] ?? 'plaintext';
+}
+
+function address(text: string): { toString(): string } {
+  return { toString: () => text };
+}
+
 /** A stand-in for the engine: jsdom cannot run the real one, which is checked in a browser (e2e). */
 export class FakeMonaco {
   readonly editors: FakeEditor[] = [];
@@ -21,11 +32,12 @@ export class FakeMonaco {
       this.diffEditors.push(editor);
       return editor;
     },
-    createModel: (value: string, language?: string): FakeModel => {
-      const model = new FakeModel(value, language ?? 'plaintext');
+    createModel: (value: string, language?: string, address?: object): FakeModel => {
+      const model = new FakeModel(value, language ?? languageOf(String(address ?? '')), address && String(address));
       this.models.push(model);
       return model;
     },
+    getModel: (address: object): FakeModel | null => this.models.find((model) => !model.disposed && String(model.uri) === String(address)) ?? null,
     setModelMarkers: (model: FakeModel, owner: string, markers: object[]): void => {
       const address = String(model.uri);
       this.markers = this.markers.filter((marker) => !(marker.address === address && marker.owner === owner));
@@ -40,6 +52,11 @@ export class FakeMonaco {
   };
 
   readonly MarkerSeverity = { Hint: 1, Info: 2, Warning: 4, Error: 8 };
+
+  readonly Uri = {
+    file: (path: string) => address(`file:///${path.replace(/^\/+/, '')}`),
+    parse: (text: string) => address(text),
+  };
 
   /** Every marker set, on any text, by any owner. */
   markers: ({ owner: string; address: string } & Record<string, unknown>)[] = [];

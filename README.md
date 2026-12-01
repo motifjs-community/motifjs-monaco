@@ -93,8 +93,14 @@ alone: a language the app has not registered itself is then shown as plain text.
 | Export | Kind | Description |
 | --- | --- | --- |
 | `MonacoEditor` | class component | The editor as a field |
-| `MonacoEditorProps` | type | `FieldProps<string>` plus `language` and `height` |
-| `MonacoEditor.editor` | property | The engine's editor object, `null` until the engine is loaded and the field is in the page |
+| `language`, `height`, `placeholder` | props | The language of the text, the height of the editor, the text shown while it is empty |
+| `lineNumbers`, `minimap`, `wordWrap`, `tabSize` | props | The engine's options most forms change; not given, they are the engine's |
+| `editorOptions` | prop | Any other option of the engine, a value or a function |
+| `readOnly`, `enabled`, `tabStop` | props | A disabled editor takes no typing and no Tab stop, also when its container is disabled |
+| `onEditorCreated` | event | Once, with the engine's editor and its API: the place to add actions, keys and providers |
+| `editor`, `monaco`, `focused` | properties | The engine's editor and API (`null` until loaded); whether the text has focus |
+| `format()`, `insertText()`, `selectAll()`, `undo()`, `redo()`, `runAction()`, `whenReady()` | methods | What an app's own toolbar calls |
+| `MonacoField` | class | The base of the fields of this package |
 | `setMonacoLoader(loader)` | function | Replaces how the engine is loaded |
 | `loadMonaco()` | function | The engine, loaded on the first call |
 

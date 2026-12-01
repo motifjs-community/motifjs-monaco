@@ -1,14 +1,15 @@
-/* MonacoEditor: the engine fills the field's box. Only the layout is here: the box, the label and the line under it
-   are the field's, and what is inside the host is drawn by the engine with its own theme. */
+/* The fields of this package (MonacoEditor, MonacoDiffEditor): the engine fills the field's box. Only the layout is
+   here: the box, the label and the line under it are the field's, and what is inside the host is drawn by the engine
+   with its own theme. */
 @layer mx.components {
   /* The engine reaches the frame on every side: it brings its own margins. */
-  .mx-monaco-editor > .mx-field__box {
+  .mx-monaco-field > .mx-field__box {
     align-items: stretch;
     padding: 0;
     overflow: hidden;
   }
 
-  .mx-monaco-editor > .mx-field__box > .mx-monaco-editor__host {
+  .mx-monaco-field > .mx-field__box > .mx-monaco-field__host {
     flex: 1 1 auto;
     min-inline-size: 0;
     block-size: var(--_monaco-editor-height, 20rem);

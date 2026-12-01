@@ -40,9 +40,9 @@ Full rules: https://motifjs.com/llms.txt
 - **The host part is the only element handed to the engine.** `createControl()` gives a component; the engine draws
   into its element and owns everything inside. The package never reads or writes that inside: it talks to the engine
   through its API (`getModel`, `updateOptions`, `setModelLanguage`).
-- **No class fields in `MonacoEditor`.** `Field` calls `createControl()`, `renderValue()` and `renderReadOnly()` from
-  its constructor, before the subclass's fields exist. State lives on a lazily created symbol-keyed object
-  (`editorParts`), as in the kit.
+- **No class fields in a field of this package.** `Field` calls `createControl()`, `renderValue()` and
+  `renderReadOnly()` from its constructor, before the subclass's fields exist. State lives on a lazily created
+  symbol-keyed object (`fieldParts`, `editorParts`), as in the kit.
 - **The value is written into the engine only when it differs**, as one edit between two undo stops
   (`pushStackElement`), and the change the engine then reports is not committed (`writing`). The user's typing goes
   through `commit()`, which stores, writes `x-model` and reports.
@@ -52,6 +52,13 @@ Full rules: https://motifjs.com/llms.txt
 - **Workers are the app's to hand over** (`MonacoEnvironment.getWorker`). In this repository the docs app does it in
   `apps/docs/app/monaco-workers.ts`, through a function it calls: `sideEffects` in `package.json` drops a module
   imported only for its side effect.
+- **The options go to the engine as one object the field builds** (`MonacoField.engineOptions()`): the developer's
+  `editorOptions`, then the props given, then what the field decides itself (`readOnly`, `domReadOnly`, `tabIndex`,
+  `ariaLabel`, `ariaRequired`). A prop not given writes nothing: the engine's default stays. Every property that
+  changes one of them calls `applyOptions()`; the engine compares.
+- **Whether the field can be used is read, never followed.** The kit tells a control only of its own `enabled`
+  (`observeProperty`); a container disabled later is learned when focus arrives in the engine's text
+  (`onDidFocusEditorText`), where `isEnabled` is read untracked and the options are handed over again.
 - **The engine has one theme for the whole page.** Today it is chosen from the page's theme when an editor is created
   (`monaco/engine-theme.ts`); an editor already shown does not follow a later change.
 - **Tests of the community packages run through Vite** (`test.server.deps.inline`): the design system's build imports
@@ -60,7 +67,8 @@ Full rules: https://motifjs.com/llms.txt
 
 ## Where to look
 
-- `src/components/monacoeditor/` — `MonacoEditor`, its props, its CSS and its test.
+- `src/components/monacofield/` — `MonacoField`, the base: the host part, loading, the options, the methods, dispose.
+- `src/components/monacoeditor/` — `MonacoEditor`, its props, its test, and the CSS of the fields.
 - `src/monaco/` — the engine's side: `load-monaco.ts` (the shared, replaceable loader), `engine-theme.ts`, the types.
 - `tests/fakes/` — the stand-in engine; `tests/helpers.ts` — `mountHost`, `settled`, `trackComponents`.
 - `apps/docs/` — the docs site: `main.tsx`, `app/routes.ts`, `app/pages.ts`, `layout/DocsLayout.tsx`,

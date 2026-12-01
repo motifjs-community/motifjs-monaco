@@ -1,4 +1,5 @@
 import { errorHandler, reactive, type Component } from '@motifx/core';
+import { Stack } from '@motifx-community/ui';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { FakeMonaco } from '../../../tests/fakes/FakeMonaco';
 import { mountHost, settled, trackComponents } from '../../../tests/helpers';
@@ -35,7 +36,7 @@ describe('MonacoEditor', () => {
     await place(field);
     expect(monaco.editors.length).toBe(1);
     const editor = monaco.last;
-    expect(editor.element).toBe(field.element.querySelector('.mx-monaco-editor__host'));
+    expect(editor.element).toBe(field.element.querySelector('.mx-monaco-field__host'));
     expect(editor.options).toMatchObject({ value: 'select 1', language: 'sql', readOnly: true, ariaLabel: 'Query', automaticLayout: true });
     expect(field.editor).toBe(editor);
     expect(field.element.classList.contains('mx-monaco-editor')).toBe(true);
@@ -115,6 +116,118 @@ describe('MonacoEditor', () => {
     field.enabled = false;
     expect(field.focus()).toBe(false);
     expect(monaco.last.focused).toBe(false);
+  });
+
+  it('hands the options given to the engine, and the field’s own win over them', async () => {
+    const state = reactive({ numbers: false, options: { fontSize: 13, readOnly: true, minimap: { side: 'left' as const } } });
+    const field = await place(
+      (<MonacoEditor lineNumbers={() => state.numbers} minimap={false} wordWrap tabSize={2} placeholder="Type a query" required editorOptions={() => state.options} />) as MonacoEditor,
+    );
+    const options = monaco.last.options;
+    expect(options).toMatchObject({ fontSize: 13, lineNumbers: 'off', wordWrap: 'on', tabSize: 2, placeholder: 'Type a query', ariaRequired: true, tabIndex: 0 });
+    expect(options.minimap).toEqual({ side: 'left', enabled: false });
+    // `readOnly` is the field's to decide.
+    expect(options.readOnly).toBe(false);
+    state.numbers = true;
+    state.options = { ...state.options, fontSize: 15 };
+    await settled();
+    expect(options).toMatchObject({ fontSize: 15, lineNumbers: 'on' });
+    field.minimap = true;
+    expect(options.minimap).toEqual({ side: 'left', enabled: true });
+  });
+
+  it('leaves to the engine what is not given, and reads options changed in place on refresh()', async () => {
+    const given = { fontSize: 12 };
+    const field = await place(new MonacoEditor({ editorOptions: given }));
+    const options = monaco.last.options;
+    expect('lineNumbers' in options || 'minimap' in options || 'wordWrap' in options || 'tabSize' in options).toBe(false);
+    given.fontSize = 18;
+    field.refresh();
+    expect(options.fontSize).toBe(18);
+  });
+
+  it('tells when the editor is created, to a listener and to whoever waits', async () => {
+    const created: unknown[] = [];
+    const field = new MonacoEditor({ onEditorCreated: (e) => created.push(e.editor, e.monaco, e.source) });
+    const waited = field.whenReady();
+    expect(field.editor).toBeNull();
+    expect(field.monaco).toBeNull();
+    await place(field);
+    expect(created).toEqual([monaco.last, monaco.api, field]);
+    expect(await waited).toBe(monaco.last);
+    expect(await field.whenReady()).toBe(monaco.last);
+    expect(field.monaco).toBe(monaco.api);
+  });
+
+  it('takes no typing and no Tab stop while it is disabled', async () => {
+    const field = await place(new MonacoEditor({ value: 'x' }));
+    const options = monaco.last.options;
+    expect(options).toMatchObject({ readOnly: false, domReadOnly: false, tabIndex: 0 });
+    field.enabled = false;
+    expect(options).toMatchObject({ readOnly: true, domReadOnly: true, tabIndex: -1 });
+    field.insertText('y');
+    expect(field.value).toBe('x');
+    field.enabled = true;
+    expect(options).toMatchObject({ readOnly: false, domReadOnly: false, tabIndex: 0 });
+    field.tabStop = false;
+    expect(options.tabIndex).toBe(-1);
+  });
+
+  it('takes no typing once focus arrives while what holds it is disabled', async () => {
+    const state = reactive({ off: false });
+    const field = new MonacoEditor({ value: 'x' });
+    const holder = (<Stack enabled={() => !state.off} />) as Stack;
+    holder.controls.add(field);
+    hosts.push(mountHost(holder));
+    await settled();
+    const editor = monaco.last;
+    state.off = true;
+    await settled();
+    expect(field.isEnabled).toBe(false);
+    // The engine's own text area can still be reached: the field learns of it there.
+    editor.focus();
+    expect(editor.options).toMatchObject({ readOnly: true, domReadOnly: true, tabIndex: -1 });
+    state.off = false;
+    await settled();
+    editor.focus();
+    expect(editor.options).toMatchObject({ readOnly: false, domReadOnly: false, tabIndex: 0 });
+  });
+
+  it('runs the engine’s actions, and says when there is none', async () => {
+    const field = await place(new MonacoEditor());
+    expect(await field.format()).toBe(false);
+    monaco.last.actions.set('editor.action.formatDocument', 0);
+    expect(await field.format()).toBe(true);
+    expect(monaco.last.actions.get('editor.action.formatDocument')).toBe(1);
+    expect(await field.runAction('no.such.action')).toBe(false);
+  });
+
+  it('inserts text at the selection as the user’s change, in a step of its own', async () => {
+    const state = reactive({ code: 'ab' });
+    const changes: boolean[] = [];
+    const field = await place((<MonacoEditor x-model={() => state.code} onValueChanged={(e) => changes.push(e.byUser)} />) as MonacoEditor);
+    changes.length = 0;
+    const editor = monaco.last;
+    editor.selection = { start: 1, end: 1 };
+    field.insertText('-');
+    await settled();
+    expect(state.code).toBe('a-b');
+    expect(changes).toEqual([true]);
+    expect(editor.model.history).toEqual(['stop', 'edit', 'stop']);
+    field.selectAll();
+    expect(editor.selection).toBe('all');
+    field.insertText('z');
+    expect(field.value).toBe('z');
+    field.undo();
+    field.redo();
+    expect(editor.triggered).toEqual(['undo', 'redo']);
+  });
+
+  it('says whether the text has focus', async () => {
+    const field = await place(new MonacoEditor());
+    expect(field.focused).toBe(false);
+    field.focus();
+    expect(field.focused).toBe(true);
   });
 
   it('disposes the editor and its model with the field', async () => {

@@ -1,6 +1,8 @@
 // MonacoEditor with the real engine: it loads when an editor is shown, the text is bound both ways, the language
 // and the read-only state follow the state, an editor made in code works, validation shows, leaving disposes.
 
+import { shows as showsText, textOf, typeAtEnd as typeText } from '../editor.mjs';
+
 /** The engine's own part of the build: the chunk of `monaco-editor/esm/vs`. */
 const isEngine = (path) => /\/assets\/vs-/.test(path);
 
@@ -12,21 +14,8 @@ export default async ({ page, base, check }) => {
   page.on('request', onRequest);
   page.on('worker', onWorker);
 
-  /** The text an editor shows, line by line as the engine draws it. */
-  const textOf = (example) =>
-    example.locator('.mx-monaco-editor__host .view-line').evaluateAll((lines) =>
-      lines
-        .map((line) => ({ top: line.getBoundingClientRect().top, text: line.textContent.replace(/ /g, ' ') }))
-        .sort((a, b) => a.top - b.top)
-        .map((line) => line.text)
-        .join('\n'),
-    );
-  const shows = async (example, text) => page.waitForFunction(({ el, text }) => el.querySelector('.view-lines').textContent.replace(/ /g, ' ').includes(text), { el: await example.elementHandle(), text });
-  const typeAtEnd = async (example, text) => {
-    await example.locator('.mx-monaco-editor__host .view-lines').click();
-    await page.keyboard.press('Control+End');
-    await page.keyboard.type(text);
-  };
+  const shows = (example, text) => showsText(page, example, text);
+  const typeAtEnd = (example, text) => typeText(page, example, text);
 
   await page.goto(base, { waitUntil: 'load' });
   await page.waitForTimeout(500);
@@ -57,17 +46,17 @@ export default async ({ page, base, check }) => {
   await area.fill('select 1');
   await shows(bound, 'select 1');
   check('a text changed in the state reaches the editor', (await textOf(bound)) === 'select 1', await textOf(bound));
-  await bound.locator('.mx-monaco-editor__host .view-lines').click();
+  await bound.locator('.mx-monaco-field__host .view-lines').click();
   await page.keyboard.press('Control+z');
   await shows(bound, 'order by name desc');
   check('undo takes back a text written from the state', (await area.inputValue()) === `${original} desc`, await area.inputValue());
 
   await bound.locator('.mx-monaco-editor .mx-field__label').click();
-  check('a click on the label puts focus in the editor', await bound.locator('.mx-monaco-editor__host').evaluate((host) => host.contains(document.activeElement)));
+  check('a click on the label puts focus in the editor', await bound.locator('.mx-monaco-field__host').evaluate((host) => host.contains(document.activeElement)));
 
   // Language and read-only follow the state.
   const followed = examples.nth(1);
-  const host = followed.locator('.mx-monaco-editor__host');
+  const host = followed.locator('.mx-monaco-field__host');
   check('the editor starts in the language given', (await host.getAttribute('data-mode-id')) === 'typescript');
   await followed.getByRole('button', { name: /Language/ }).click();
   await page.getByRole('menuitemcheckbox', { name: 'json' }).click();

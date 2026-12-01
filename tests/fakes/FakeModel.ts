@@ -18,8 +18,10 @@ export class FakeModel {
     return this.text;
   }
 
+  private readonly fullRange = {};
+
   getFullModelRange(): object {
-    return {};
+    return this.fullRange;
   }
 
   pushStackElement(): void {

@@ -14,19 +14,21 @@ const PROPS = [
   ['value', 'Bind<string>', "''", 'The text. x-model provides two-way binding.'],
   ['language', 'Bind<string>', "'plaintext'", 'The language of the text, an id the engine knows: typescript, json, sql and the others it registers.'],
   ['height', 'Bind<string>', '20rem', 'The height of the editor, as a CSS length.'],
+  ['placeholder, lineNumbers, minimap, wordWrap, tabSize, editorOptions', 'see Options', '', "The engine's options."],
   ['label, labelMode, helpText, hint', 'see Field', '', 'The parts every field has.'],
   ['readOnly, required, size, variant, stretch', 'see Field', '', 'The states and the appearance every field has. stretch is on unless it is given.'],
   ['rules, error, validateOn, validationGroup', 'see Field', '', 'Validation works as it does for every field.'],
+  ['enabled / disabled, tabStop', 'see Options', '', 'A disabled editor takes no typing and no Tab stop.'],
 ];
 
 const PROPERTIES = [
   ['every prop above', 'read/write, reactive', 'Takes a value or a function, as the prop does.'],
-  ['editor', 'read-only', "The engine's editor object, once the engine is loaded and the field is in the page; null before that."],
+  ['editor, monaco, focused', 'read-only', 'See Commands.'],
   ['isValid, validationMessage, validating', 'read-only, reactive', 'The result of validation.'],
 ];
 
 const METHODS = [
-  ['focus()', 'boolean', 'Puts focus in the editor. Returns false before the engine is loaded.'],
+  ['focus(), format(), insertText(), selectAll(), undo(), redo(), runAction(), whenReady()', 'see Commands', ''],
   ['validate()', 'Promise<boolean>', 'Validates the value and shows the result.'],
   ['resetValidation()', 'void', 'Clears the result of earlier validation.'],
 ];
@@ -34,6 +36,7 @@ const METHODS = [
 const EVENTS = [
   ['onValueChanged(e)', 'Occurs when the value changes. e: { value, previousValue, byUser, source }.'],
   ['onValidated(e)', 'Occurs when validation finishes. e: { valid, message, source }.'],
+  ['onEditorCreated(e)', "Occurs once, when the engine's editor is created. e: { editor, monaco, source }."],
 ];
 
 export default function MonacoEditorPage() {

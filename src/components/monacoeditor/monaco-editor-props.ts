@@ -1,13 +1,13 @@
 import type { Bind } from '@motifx/core';
-import type { FieldProps } from '@motifx-community/ui';
+import type { MonacoEditorOptions } from '../../monaco/monaco-editor-options';
+import type { StandaloneEditor } from '../../monaco/standalone-editor';
+import type { MonacoFieldProps } from '../monacofield/monaco-field-props';
 
 /**
- * Props of `MonacoEditor`: the shared `FieldProps<string>` plus its own. The value is the text of the editor.
+ * Props of `MonacoEditor`: the shared `MonacoFieldProps` plus its own. The value is the text of the editor.
  * Each prop is also a settable, reactive property.
  */
-export interface MonacoEditorProps extends FieldProps<string> {
+export interface MonacoEditorProps extends MonacoFieldProps<StandaloneEditor, MonacoEditorOptions> {
   /** The language of the text, an id the engine knows: `'typescript'`, `'json'`, `'sql'` … The default is `'plaintext'`. */
   language?: Bind<string>;
-  /** The height of the editor, as a CSS length. The default comes from the styles. */
-  height?: Bind<string>;
 }

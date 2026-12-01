@@ -14,3 +14,11 @@ Needs `@motifx/core` 1.2.0-rc.31, `@motifx-community/ui` 0.1.0-beta.23 and `mona
   `x-model`; `language` and `height`; the label, help line, read-only state and validation of every field.
 - `setMonacoLoader` and `loadMonaco`: the engine is loaded when the first editor is shown, and how it is loaded can be
   replaced.
+- The engine's options: `placeholder`, `lineNumbers`, `minimap`, `wordWrap` and `tabSize` as props, every other one
+  through `editorOptions`. Each takes a value or a function.
+- `onEditorCreated`, `whenReady()`, `editor` and `monaco`: the engine's editor and API, from the moment the editor is
+  created.
+- `format()`, `insertText()`, `selectAll()`, `undo()`, `redo()` and `runAction()`.
+- A disabled editor takes no typing and no Tab stop, also when a container that holds it is disabled; `tabStop`;
+  `focused`; the engine's text area says when the field is required.
+- `MonacoField`: the base of the fields of this package.

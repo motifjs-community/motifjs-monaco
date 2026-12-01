@@ -26,8 +26,17 @@ import '@motifx-community/monaco/styles.css';
 
 ## Workers
 
-The engine does its heavy work in web workers, which the app hands over once, before the first editor is shown. With
-Vite, a `?worker` import is the worker's constructor:
+The engine does its heavy work in web workers: comparing two texts, finding links, the language services. The package
+hands them to the engine: call `provideMonacoWorkers()` once where the app starts, before the first editor is shown.
+
+```ts
+import { provideMonacoWorkers } from '@motifx-community/monaco/workers';
+
+provideMonacoWorkers();
+```
+
+The app's bundler builds the workers with the app, each of them once; with Vite there is nothing to set up. An app
+that wants fewer workers, or starts them another way, hands them to the engine itself instead:
 
 ```ts
 import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker';
@@ -48,8 +57,6 @@ export function provideMonacoWorkers(): void {
   };
 }
 ```
-
-Call `provideMonacoWorkers()` where the app starts.
 
 ## Use
 

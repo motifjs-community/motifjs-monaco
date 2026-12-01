@@ -53,9 +53,20 @@ Full rules: <https://motifjs.com/llms.txt>
 - **The editor is created in `onMounted`**, when the field is in a document: the engine measures its host. The load is
   awaited with `this.using`, so an engine that arrives after dispose makes no editor.
 - **The engine's editor and its model are disposed with the field** (`motif.setDisposable`).
-- **Workers are the app's to hand over** (`MonacoEnvironment.getWorker`). In this repository the docs app does it in
-  `apps/docs/app/monaco-workers.ts`, through a function it calls: `sideEffects` in `package.json` drops a module
-  imported only for its side effect.
+- **The workers have an entry of their own** (`@motifx-community/monaco/workers`: `src/workers.js` and the small files
+  of `src/workers/`), which hands them to the engine (`MonacoEnvironment.getWorker`) when the app calls
+  `provideMonacoWorkers()`. It is plain JavaScript that `scripts/build-workers.mjs` copies into `dist` as written: it
+  must not go through the library build, which would bundle the engine's workers into the package. Each worker is
+  reached by a relative address (`new URL('./workers/x.worker.js', import.meta.url)`), the one form a bundler follows
+  inside a dependency both in its dev server and in its build; the engine's own file is a plain import in the small
+  file. The small files keep the names the engine gives its worker files, so a bundler makes each worker once, and
+  none starts with a byte order mark (a dev server would not rewrite its import). `sideEffects` in `package.json`
+  names them. `apps/docs/app/monaco-workers.ts` is no longer used by the docs app: the Home page shows it as the
+  setup an app writes when it wants its own.
+- **The label never floats.** The engine fills the box, so there is no line of text for a label to rest in: a design
+  language that floats the labels of its fields would draw this one over the first lines of the text.
+  `monacoeditor/monacoeditor.css` sets the kit's token for a field's default mode (`--mx-field-label-mode: top`) on
+  the field, and keeps a label asked to float (`labelMode`) above the box. `e2e/checks/75-label.mjs` checks both.
 - **The options go to the engine as one object the field builds** (`MonacoField.engineOptions()`): the developer's
   `editorOptions`, then the props given, then what the field decides itself (`readOnly`, `domReadOnly`, `tabIndex`,
   `ariaLabel`, `ariaRequired`). A prop not given writes nothing: the engine's default stays. Every property that

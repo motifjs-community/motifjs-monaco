@@ -15,6 +15,9 @@ and `monaco-editor` 0.58.
   `x-model`; `language` and `height`; the label, help line, read-only state and validation of every field.
 - `setMonacoLoader` and `loadMonaco`: the engine is loaded when the first editor is shown, and how it is loaded can be
   replaced.
+- `provideMonacoWorkers()` from `@motifx-community/monaco/workers`: hands the engine its workers (the editor's own
+  and those of JSON, CSS, HTML, TypeScript and JavaScript), so an app writes no worker setup of its own. The app's
+  bundler builds them with the app.
 - The engine's options: `placeholder`, `lineNumbers`, `minimap`, `wordWrap` and `tabSize` as props, every other one
   through `editorOptions`. Each takes a value or a function.
 - `onEditorCreated`, `whenReady()`, `editor` and `monaco`: the engine's editor and API, from the moment the editor is
@@ -23,6 +26,8 @@ and `monaco-editor` 0.58.
 - A disabled editor takes no typing and no Tab stop, is drawn dimmed and says so to screen readers; a container that
   is disabled disables the editors in it at once. `tabStop`; `focused`; `visible`; the engine's text area says when
   the field is required.
+- The label stays above the box in a design language that floats the labels of its fields, and when it is asked to
+  float: the engine fills the box, and a floating label would lie over the first lines of the text.
 - The theme: the engine draws with a theme the field makes from the look of the place it stands in, and makes again
   when the design language, the theme or the density changes, or the system's theme does. Every color is a token
   (`--mx-monaco-editor-*`, each from a design system token), and so are the font and the height; the colors of the

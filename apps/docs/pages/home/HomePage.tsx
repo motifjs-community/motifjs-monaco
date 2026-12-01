@@ -10,6 +10,12 @@ import '@motifx-community/ui/styles.css';
 import '@motifx-community/monaco/styles.css';
 `;
 
+const WORKERS = `
+import { provideMonacoWorkers } from '@motifx-community/monaco/workers';
+
+provideMonacoWorkers();
+`;
+
 const FIRST = `
 import { Component, reactive } from '@motifx/core';
 import { MonacoEditor } from '@motifx-community/monaco';
@@ -50,12 +56,13 @@ export default function HomePage() {
 
       <Section anchor="workers" title="Workers">
         <p>
-          <Rich text="The engine does its heavy work in web workers, which the app hands over once, before the first editor is shown. With Vite, a `?worker` import is the worker's constructor:" />
+          <Rich text="The engine does its heavy work in web workers: comparing two texts, finding links, the language services. The package hands them to the engine: call `provideMonacoWorkers()` once where the app starts, before the first editor is shown." />
+        </p>
+        <Code code={WORKERS} />
+        <p>
+          <Rich text="The app's bundler builds the workers with the app, each of them once; with Vite there is nothing to set up. An app that wants fewer workers, or starts them another way, hands them to the engine itself instead:" />
         </p>
         <Code code={workersSource} />
-        <p>
-          <Rich text="Call `provideMonacoWorkers()` where the app starts." />
-        </p>
       </Section>
 
       <Section anchor="first-editor" title="A first editor">

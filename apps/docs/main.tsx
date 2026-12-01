@@ -3,7 +3,7 @@ import '@motifx-community/ui/styles.css';
 import '@motifx-community/monaco/styles.css';
 import './shared/docs.css';
 import { uiLocale } from '@motifx-community/ui';
-import { provideMonacoWorkers } from './app/monaco-workers';
+import { provideMonacoWorkers } from '@motifx-community/monaco/workers';
 import { routes } from './app/routes';
 import { SiteSettings, startLanguage } from './app/SiteSettings';
 import { useLanguage } from './app/texts';

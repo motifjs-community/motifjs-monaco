@@ -21,13 +21,19 @@
   },
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./dist/workers/*.js",
+    "./src/workers/*.js"
   ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./workers": {
+      "types": "./dist/workers.d.ts",
+      "import": "./dist/workers.js"
     },
     "./styles.css": "./dist/styles.css",
     "./package.json": "./package.json"
@@ -43,7 +49,7 @@
   ],
   "scripts": {
     "dev": "vite apps/docs --port 4600",
-    "build": "vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-workers.mjs",
     "docs:build": "vite build apps/docs",
     "docs:texts": "node scripts/docs-texts.mjs",
     "llms": "node scripts/build-llms.mjs",

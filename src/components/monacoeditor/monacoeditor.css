@@ -2,6 +2,13 @@
    here: the box, the label and the line under it are the field's, and what is inside the host is drawn by the engine
    with the theme the field makes from its tokens (monacofield/monacofield.css). */
 @layer mx.components {
+  /* The engine fills the box, so a label has no line of text to float in. Where the design language floats the labels
+     of its fields, this one keeps its label above the box: `--mx-field-label-mode` is the kit's token for the mode of
+     a field that sets none. */
+  .mx-monaco-field {
+    --mx-field-label-mode: top;
+  }
+
   /* The engine reaches the frame on every side: it brings its own margins. */
   .mx-monaco-field > .mx-field__box {
     align-items: stretch;
@@ -13,5 +20,22 @@
     flex: 1 1 auto;
     min-inline-size: 0;
     block-size: var(--_monaco-editor-height);
+  }
+
+  /* A label asked to float all the same (`labelMode`) stays above the box, drawn as with `top`, and the engine keeps
+     the whole box: the label would lie over the first lines of the text. */
+  .mx-monaco-field.mx-field[data-label-mode='floating'] > .mx-field__label {
+    position: static;
+    display: block;
+    block-size: auto;
+    margin-block-end: var(--mx-field-label-gap);
+    font-size: var(--mx-field-label-font-size);
+    font-weight: var(--mx-field-label-font-weight);
+    pointer-events: auto;
+  }
+
+  .mx-monaco-field.mx-field[data-label-mode='floating'] > .mx-field__box > .mx-monaco-field__host {
+    align-self: stretch;
+    margin-block-end: 0;
   }
 }

@@ -12,6 +12,7 @@ export default defineConfig({
     extensions: ['.tsx', '.ts', '.jsx', '.js'],
     alias: [
       { find: '@motifx-community/monaco/styles.css', replacement: here('../../src/styles/index.css') },
+      { find: '@motifx-community/monaco/workers', replacement: here('../../src/workers.js') },
       { find: '@motifx-community/monaco', replacement: here('../../src/index.ts') },
     ],
     // One @motifx/core only.

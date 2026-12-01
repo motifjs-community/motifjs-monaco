@@ -7,6 +7,7 @@
 .docs-shell {
   display: grid;
   grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
   min-block-size: 100vh;
 }
 
@@ -34,9 +35,11 @@
   inset-block-start: 0;
   z-index: var(--mx-z-sticky);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--mx-space-6);
+  gap: var(--mx-space-1) var(--mx-space-6);
   min-block-size: var(--docs-topbar);
+  padding-block: var(--mx-space-2);
   padding-inline: var(--mx-space-6);
   background: var(--mx-color-bg-surface);
   border-block-end: var(--mx-border-width-1) solid var(--mx-color-stroke-divider);
@@ -58,9 +61,13 @@
   block-size: var(--mx-icon-size-lg);
 }
 
+/* The pages wrap onto more lines where the bar is narrow, and the tools go under them. */
 .docs-topnav {
   display: flex;
-  gap: var(--mx-space-5);
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: var(--mx-space-1) var(--mx-space-5);
+  min-inline-size: 0;
 }
 
 .docs-topnav a {
@@ -75,6 +82,7 @@
 
 .docs-topbar__tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--mx-space-1);
   margin-inline-start: auto;
@@ -118,6 +126,7 @@
 
 .docs-article {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--mx-space-6);
 }
 

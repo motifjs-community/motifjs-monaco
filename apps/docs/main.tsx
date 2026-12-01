@@ -2,9 +2,11 @@ import { Application } from '@motifx/core';
 import '@motifx-community/ui/styles.css';
 import '@motifx-community/monaco/styles.css';
 import './shared/docs.css';
+import { uiLocale } from '@motifx-community/ui';
 import { provideMonacoWorkers } from './app/monaco-workers';
 import { routes } from './app/routes';
-import { SiteSettings } from './app/SiteSettings';
+import { SiteSettings, startLanguage } from './app/SiteSettings';
+import { useLanguage } from './app/texts';
 
 provideMonacoWorkers();
 
@@ -24,4 +26,11 @@ app.useRouter({
   scrollMemory: true,
   fallbacks: { notFound: () => import('./pages/not-found/NotFoundPage') },
 });
-app.run('#app');
+
+// The reader's language is in place before the app shows: the first page and the kit's strings come up in it with
+// no flash, and the engine, which reads its own texts as it loads, loads them in that language too.
+const language = startLanguage();
+document.documentElement.lang = language;
+Promise.all([uiLocale.use(language), useLanguage(language)])
+  .catch(() => {})
+  .then(() => app.run('#app'));

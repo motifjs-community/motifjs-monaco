@@ -1,0 +1,22 @@
+{
+  "Commands and the engine": "Komutlar ve engine",
+  "The field has methods for what an app's own toolbar does. Everything else the engine can do is reached through its editor, which the field hands over when it is created.": "Field'de, bir uygulamanın kendi toolbar'ının yaptığı işler için method'lar vardır. Engine'in yapabildiği diğer her şeye, field'in oluşturulduğunda verdiği editör üzerinden ulaşılır.",
+  "The field's methods": "Field'in method'ları",
+  "The methods do nothing before the engine is loaded. A text inserted is the user's change: it is written to `x-model` and reported by `onValueChanged` with `byUser`.": "Engine yüklenmeden method'lar bir şey yapmaz. Eklenen bir metin kullanıcının değişikliği sayılır: `x-model`'e yazılır ve `onValueChanged` tarafından `byUser` ile bildirilir.",
+  "A toolbar of the app": "Uygulamanın bir toolbar'ı",
+  "The engine's editor": "Engine'in editörü",
+  "`onEditorCreated` gives the engine's editor and its API once, when the editor is created: the place to add actions, keys, completion providers or listeners of the engine. What is added to the editor goes with it when the field is disposed.": "`onEditorCreated`, engine'in editörünü ve API'sini bir kez, editör oluşturulduğunda verir: engine'e action, tuş, completion provider ya da listener eklenecek yer burasıdır. Editöre eklenenler, field dispose edildiğinde onunla birlikte gider.",
+  "An action with a key, and the caret": "Tuşu olan bir action ve caret",
+  "In code, `whenReady()` waits for the same editor:": "Kodda aynı editörü `whenReady()` bekler:",
+  "Puts focus in the text. Returns `false` before the engine is loaded and while the field cannot be used.": "Focus'u metne verir. Engine yüklenmeden önce ve field kullanılamazken `false` döner.",
+  "Formats the whole text. Resolves to `false` when the language has no formatter.": "Metnin tamamını formatlar. Dilin formatter'ı yoksa `false` ile sonuçlanır.",
+  "Puts the text in place of the selection, or at the caret, as one step the user can undo.": "Metni seçimin yerine ya da caret'e, kullanıcının geri alabileceği tek bir adım olarak koyar.",
+  "Selects the whole text.": "Metnin tamamını seçer.",
+  "Steps through the editor's own history.": "Editörün kendi geçmişinde adım adım ilerler.",
+  "Runs an action of the engine by its id. Resolves to `false` when there is no such action now.": "Engine'in bir action'ını id'siyle çalıştırır. Şu anda böyle bir action yoksa `false` ile sonuçlanır.",
+  "Resolves with the engine's editor: at once if it is already there.": "Engine'in editörüyle sonuçlanır: editör zaten oradaysa hemen.",
+  "Reads `editorOptions` again after it was changed in place.": "Yerinde değiştirilen `editorOptions`'ı yeniden okur.",
+  "The engine's editor object; `null` until the engine is loaded and the field is in the page.": "Engine'in editör object'i; engine yüklenene ve field sayfaya girene kadar `null`.",
+  "The engine's API (`editor`, `languages`, `Uri`, `KeyMod`, `KeyCode`, `Range` …); `null` until it is loaded.": "Engine'in API'si (`editor`, `languages`, `Uri`, `KeyMod`, `KeyCode`, `Range` …); yüklenene kadar `null`.",
+  "Whether the text has focus. Not reactive.": "Focus'un metinde olup olmadığını söyler. Reaktif değildir."
+}

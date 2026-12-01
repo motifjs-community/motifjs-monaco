@@ -1,7 +1,9 @@
+import { Rich } from '../../shared/Rich';
+
 export default function NotFoundPage() {
   return (
     <p class="lead">
-      There is no page at this address. <a rel="router" href="/">Back to the overview</a>
+      <Rich text="There is no page at this address. [Back to the overview](/)" />
     </p>
   );
 }

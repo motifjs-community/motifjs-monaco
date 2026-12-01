@@ -1,4 +1,5 @@
 import { Code } from '../../shared/Code';
+import { Rich } from '../../shared/Rich';
 import { Section } from '../../shared/Section';
 import workersSource from '../../app/monaco-workers.ts?raw';
 
@@ -33,43 +34,45 @@ export default function HomePage() {
   return (
     <>
       <p class="lead">
-        The Monaco code editor for MotifJS, as a field of <code>@motifx-community/ui</code>: it is labelled, bound, validated and laid out like every
-        other editor of the kit.
+        <Rich text="The Monaco code editor for MotifJS, as a field of `@motifx-community/ui`: it is labelled, bound, validated and laid out like every other editor of the kit." />
       </p>
 
       <Section anchor="install" title="Install">
         <p>
-          The kit and the editor engine are peer dependencies: the app holds one copy of each, and chooses the version of the engine.
+          <Rich text="The kit and the editor engine are peer dependencies: the app holds one copy of each, and chooses the version of the engine." />
         </p>
         <Code code={INSTALL} />
-        <p>The styles of the package come after the kit's:</p>
+        <p>
+          <Rich text="The styles of the package come after the kit's:" />
+        </p>
         <Code code={STYLES} />
       </Section>
 
       <Section anchor="workers" title="Workers">
         <p>
-          The engine does its heavy work in web workers, which the app hands over once, before the first editor is shown. With Vite, a{' '}
-          <code>?worker</code> import is the worker's constructor:
+          <Rich text="The engine does its heavy work in web workers, which the app hands over once, before the first editor is shown. With Vite, a `?worker` import is the worker's constructor:" />
         </p>
         <Code code={workersSource} />
         <p>
-          Call <code>provideMonacoWorkers()</code> where the app starts.
+          <Rich text="Call `provideMonacoWorkers()` where the app starts." />
         </p>
       </Section>
 
       <Section anchor="first-editor" title="A first editor">
         <Code code={FIRST} />
         <p>
-          The <a rel="router" href="/monaco-editor">MonacoEditor</a> page shows it live, with its props, properties, methods and events.
+          <Rich text="The [MonacoEditor](/monaco-editor) page shows it live, with its props, properties, methods and events." />
         </p>
       </Section>
 
       <Section anchor="loading" title="Loading the engine">
         <p>
-          The engine is loaded when the first editor is shown, in a part of its own, and every editor shares it. By default that is the whole{' '}
-          <code>monaco-editor</code> module, with every language it ships. <code>setMonacoLoader</code> replaces how it is loaded:
+          <Rich text="The engine is loaded when the first editor is shown, in a part of its own, and every editor shares it. By default that is the whole `monaco-editor` module, with every language it ships. `setMonacoLoader` replaces how it is loaded:" />
         </p>
         <Code code={LOADER} />
+        <p>
+          <Rich text="The engine also reads its own texts, such as its menus and its find box, once, as it loads: they come up in the language of the page at that moment, and a language chosen later shows after the page is loaded again." />
+        </p>
       </Section>
     </>
   );

@@ -1,0 +1,22 @@
+{
+  "Options and states": "Option'lar ve state'ler",
+  "The engine has several hundred options. The ones most forms change have a prop of their own; every other one goes through `editorOptions`. An option that is not given is left to the engine.": "Engine'in yüzlerce option'ı vardır. Formların en çok değiştirdiklerinin kendi prop'u vardır; diğer her option `editorOptions` üzerinden geçer. Verilmeyen bir option engine'e bırakılır.",
+  "Options with a prop": "Prop'u olan option'lar",
+  "`placeholder`, `lineNumbers`, `minimap`, `wordWrap` and `tabSize` take a value or a function, and are settable properties as well.": "`placeholder`, `lineNumbers`, `minimap`, `wordWrap` ve `tabSize` bir değer ya da function alır; ayrıca değer atanabilen birer property'dir.",
+  "Every other option": "Diğer bütün option'lar",
+  "`editorOptions` takes the engine's own options object. A function is followed; a plain object changed in place is read again on `refresh()`. What the field decides itself wins over it: the value, the language, `readOnly`, the name for screen readers, the Tab stop, and the props above when they are given.": "`editorOptions`, engine'in kendi options object'ini alır. Function izlenir; yerinde değiştirilen düz bir object `refresh()` çağrıldığında yeniden okunur. Field'in kendi karar verdikleri ondan önce gelir: değer, dil, `readOnly`, screen reader'lar için ad, Tab stop ve verildiklerinde yukarıdaki prop'lar.",
+  "A function of the state": "State'in bir function'ı",
+  "Read-only and disabled": "Read-only ve disabled",
+  "A read-only editor keeps its Tab stop: its text can be read, selected and copied. A disabled one takes no typing and no Tab stop, and is drawn dimmed; an editor inside a disabled container is disabled with it, at once. `visible` hides the field and shows it again with its text, its undo history and its place as they were.": "Read-only bir editör Tab stop'unu korur: metni okunabilir, seçilebilir ve kopyalanabilir. Disabled olan yazı almaz, Tab stop'u yoktur ve soluk çizilir; disabled bir container'ın içindeki editör onunla birlikte, anında disabled olur. `visible` field'i gizler; yeniden gösterdiğinde metni, undo geçmişi ve konumu olduğu gibi kalır.",
+  "Read-only, disabled, hidden": "Read-only, disabled, gizli",
+  "Shown while the editor is empty.": "Editör boşken gösterilir.",
+  "Shows the line numbers.": "Satır numaralarını gösterir.",
+  "Shows the small map of the text beside it.": "Metnin yanında küçük haritasını gösterir.",
+  "Wraps lines that do not fit.": "Sığmayan satırları alt satıra taşır.",
+  "The width of a tab, in spaces.": "Bir tab'ın genişliği, boşluk sayısı olarak.",
+  "Any other option of the engine, as the engine's `updateOptions` takes them.": "Engine'in diğer her option'ı, engine'in `updateOptions` method'unun aldığı biçimde.",
+  "The text can be read, selected and copied, and not changed.": "Metin okunabilir, seçilebilir ve kopyalanabilir; değiştirilemez.",
+  "A disabled editor takes no typing and no Tab stop. A container that is disabled disables it too.": "Disabled bir editör yazı almaz ve Tab stop'u yoktur. Disabled bir container onu da disabled yapar.",
+  "`false` hides the field. The editor and its text stay.": "`false` field'i gizler. Editör ve metni yerinde kalır.",
+  "`false` takes the editor out of the Tab order.": "`false` editörü Tab order'dan çıkarır."
+}

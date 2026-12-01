@@ -1,5 +1,6 @@
 import { Component, reactive } from '@motifx/core';
 import { Button } from '@motifx-community/ui';
+import { tx } from '../app/texts';
 import { Code } from './Code';
 
 /** A live example: a bar with its title and "Show code", the example itself, and its source when asked for. */
@@ -17,9 +18,9 @@ export class Example extends Component<HTMLDivElement, { title: string; code?: s
     return (
       <>
         <div class="docs-example__bar">
-          <h3 class="docs-example__title">{title}</h3>
+          <h3 class="docs-example__title">{() => tx(title)}</h3>
           <div x-wait={() => !code}>
-            <Button text={() => (this.state.code ? 'Hide code' : 'Show code')} size="sm" variant="ghost" toggle x-model={() => this.state.code} />
+            <Button text={() => tx(this.state.code ? 'Hide code' : 'Show code')} size="sm" variant="ghost" toggle x-model={() => this.state.code} />
           </div>
         </div>
         <div class="docs-example__stage">{this.childs}</div>

@@ -1,0 +1,25 @@
+# @motifx-community/monaco
+
+> Monaco code editor for MotifJS (@motifx/core), as a field of @motifx-community/ui. Version 0.0.0: a preview, its API may still change before 1.0.
+
+`MonacoEditor` extends the kit's `Field<string>`: the label, the box, the value, `x-model` and validation are the kit's, and the `monaco-editor` engine draws the text inside. Built on MotifJS (`@motifx/core`): a component is an object, made in JSX or with `new`, whose every prop takes a value or a function (`Bind<T>`).
+
+## Start
+
+- [Getting started](docs/getting-started.md): install, workers, the first editor
+
+## Pages
+
+- [@motifx-community/monaco](docs/home.md): The Monaco code editor for MotifJS, as a field of `@motifx-community/ui`: it is labelled, bound, validated and laid out like every other editor of the kit.
+- [MonacoEditor](docs/monaco-editor.md): A code editor as a field: the Monaco editor in the box of a field, with the label, the help line and the validation every field of the kit has. The value is…
+- [Several documents](docs/documents.md): One editor can show one document of several. Each `path` is a text of its own in the engine: it keeps its content, its undo history, and the caret, the…
+- [MonacoDiffEditor](docs/diff.md): Two texts and what differs between them, as a field. `original` is the text compared with; the value is the changed text, which the user edits and `x-model`…
+- [Options and states](docs/options.md): The engine has several hundred options. The ones most forms change have a prop of their own; every other one goes through `editorOptions`. An option that is…
+- [Commands and the engine](docs/commands.md): The field has methods for what an app's own toolbar does. Everything else the engine can do is reached through its editor, which the field hands over when…
+- [Markers and problems](docs/problems.md): A place in the text can carry a marker: an error, a warning or a note, underlined in the text and shown in the overview beside it. The app gives its own…
+- [Theme and tokens](docs/theme.md): The engine draws the text with a theme of its own. The field makes that theme from the look of the place it stands in: the colors and the font come from…
+
+## Optional
+
+- [Every page in one file](llms-full.txt)
+- [MotifJS](https://motifjs.com): the framework the editor is made for

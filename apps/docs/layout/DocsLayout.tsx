@@ -4,12 +4,19 @@ import { Button } from '@motifx-community/ui';
 import { version as VERSION } from '../../../package.json';
 import { PAGES } from '../app/pages';
 import { SiteSettings } from '../app/SiteSettings';
+import { tx } from '../app/texts';
 
 const THEMES: { id: ThemeChoice; label: string }[] = [
   { id: 'system', label: 'System' },
   { id: 'light', label: 'Light' },
   { id: 'dark', label: 'Dark' },
   { id: 'high-contrast', label: 'High contrast' },
+];
+
+/** The languages the site is written in; each one names itself. */
+const LANGUAGES: { id: string; label: string }[] = [
+  { id: 'en', label: 'English' },
+  { id: 'tr', label: 'Türkçe' },
 ];
 
 /** Every design language the design system ships, the default one first: a new one shows up here by itself. */
@@ -26,7 +33,7 @@ export class DocsLayout extends Component<HTMLDivElement> {
     this.class.add('docs-shell');
     this.bindings.watch(() => {
       const page = this.page;
-      document.title = page && page.id !== 'home' ? `${page.title} · MotifJS Monaco` : 'MotifJS Monaco';
+      document.title = page && page.id !== 'home' ? `${tx(page.title)} · MotifJS Monaco` : 'MotifJS Monaco';
     });
   }
 
@@ -43,7 +50,7 @@ export class DocsLayout extends Component<HTMLDivElement> {
     return (
       <>
         <a class="docs-skip" href="#content">
-          Skip to content
+          {() => tx('Skip to content')}
         </a>
         <header class="docs-topbar">
           <a class="docs-brand" rel="router" href="/">
@@ -52,35 +59,41 @@ export class DocsLayout extends Component<HTMLDivElement> {
               MotifJS <strong>Monaco</strong>
             </span>
           </a>
-          <nav class="docs-topnav" aria-label="Site">
+          <nav class="docs-topnav" aria-label={() => tx('Site')}>
             {PAGES.map((p) => (
               <a key={p.id} rel="router" href={p.path} aria-current={() => (this.nav.meta.page === p.id ? 'page' : false)}>
-                {p.label}
+                {() => tx(p.label)}
               </a>
             ))}
           </nav>
           <div class="docs-topbar__tools">
             <Button
-              text="Design language"
+              text={() => tx('Design language')}
               size="sm"
               variant="ghost"
               menu={DESIGN_LANGUAGES.map((t) => ({ text: t.label, checked: () => settings.designLanguage === t.id, click: () => (settings.designLanguage = t.id) }))}
             />
             <Button
-              text="Theme"
+              text={() => tx('Theme')}
               size="sm"
               variant="ghost"
-              menu={THEMES.map((t) => ({ text: t.label, checked: () => settings.theme === t.id, click: () => (settings.theme = t.id) }))}
+              menu={THEMES.map((t) => ({ text: () => tx(t.label), checked: () => settings.theme === t.id, click: () => (settings.theme = t.id) }))}
             />
-            <Button text="Compact" size="sm" variant="ghost" toggle x-model={() => settings.compact} />
+            <Button
+              text={() => tx('Language')}
+              size="sm"
+              variant="ghost"
+              menu={LANGUAGES.map((l) => ({ text: l.label, checked: () => settings.language === l.id, click: () => (settings.language = l.id) }))}
+            />
+            <Button text={() => tx('Compact')} size="sm" variant="ghost" toggle x-model={() => settings.compact} />
             <a class="docs-topbar__link" href="https://github.com/motifjs-community/motifjs-monaco">
-              Source
+              {() => tx('Source')}
             </a>
           </div>
         </header>
         <main id="content" class="docs-main" tabindex="-1">
           <header class="docs-pagehead">
-            <h1>{() => this.page?.title ?? 'Page not found'}</h1>
+            <h1>{() => tx(this.page?.title ?? 'Page not found')}</h1>
             <span class="docs-pagehead__version">{`@motifx-community/monaco ${VERSION}`}</span>
           </header>
           <article class="docs-article">

@@ -1,0 +1,11 @@
+{
+  "Several documents": "Birden çok belge",
+  "One editor can show one document of several. Each `path` is a text of its own in the engine: it keeps its content, its undo history, and the caret, the selection and the scroll position the user left it with.": "Tek bir editör birden çok belgeden birini gösterebilir. Her `path`, engine'de kendi başına bir metindir: içeriğini, undo geçmişini ve kullanıcının bıraktığı caret'i, seçimi ve kaydırma konumunu korur.",
+  "A document per path": "Path başına bir belge",
+  "Change `path` and the value together, as a tab strip of the app would: they arrive in either order and are applied as one. The text of the document left is not touched. When only the path changes, the field takes the text of the document shown as its value.": "`path`'i ve değeri, uygulamanın bir tab şeridinin yapacağı gibi birlikte değiştirin: ikisi hangi sırayla gelirse gelsin tek seferde uygulanır. Ayrılan belgenin metnine dokunulmaz. Yalnızca path değiştiğinde field, gösterilen belgenin metnini değer olarak alır.",
+  "Three documents, one editor": "Üç belge, bir editör",
+  "The texts the field makes go with it when it is disposed. A text the engine already has under a path is shown as it is, and is left when the field goes: it belongs to whoever made it.": "Field'in oluşturduğu metinler, field dispose edildiğinde onunla birlikte gider. Engine'de bir path altında zaten bulunan bir metin olduğu gibi gösterilir ve field giderken bırakılır: metin, onu oluşturana aittir.",
+  "The path of the text shown: `'src/orders.ts'`. A path with a scheme (`file:///…`) is taken as it is.": "Gösterilen metnin path'i: `'src/orders.ts'`. Scheme içeren bir path (`file:///…`) olduğu gibi alınır.",
+  "Given, it is the language of every document shown. Not given, the engine tells the language from the path.": "Verilirse gösterilen her belgenin dilidir. Verilmezse engine dili path'ten anlar.",
+  "Disposes the text of a path, with its undo history and its place: for a document the app closed. Nothing for the one shown now.": "Bir path'in metnini, undo geçmişi ve konumuyla birlikte dispose eder: uygulamanın kapattığı bir belge içindir. Şu anda gösterilen için bir şey yapmaz."
+}

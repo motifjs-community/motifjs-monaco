@@ -9,6 +9,8 @@ import {
   type DesignLanguageName,
   type ThemeChoice,
 } from '@motifx-community/design-system';
+import { uiLocale } from '@motifx-community/ui';
+import { useLanguage } from './texts';
 
 function store(key: string, value: string | null): void {
   try {
@@ -19,12 +21,22 @@ function store(key: string, value: string | null): void {
   }
 }
 
-/** The reader's choices for the whole site: design language, theme and density, kept between visits. */
+/** The language the reader chose on an earlier visit; English without one. Applied before the app runs (main.tsx). */
+export function startLanguage(): string {
+  try {
+    return localStorage.getItem('mx-monaco-docs-language') ?? 'en';
+  } catch {
+    return 'en';
+  }
+}
+
+/** The reader's choices for the whole site: design language, theme, density and language, kept between visits. */
 export class SiteSettings {
   private readonly state = reactive({
     designLanguage: getDesignLanguage(),
     theme: getTheme(),
     compact: getDensity() === 'compact',
+    language: startLanguage(),
   });
 
   get designLanguage(): DesignLanguageName | 'default' {
@@ -52,5 +64,17 @@ export class SiteSettings {
     this.state.compact = on;
     setDensity(on ? 'compact' : 'default');
     store('mx-monaco-docs-density', on ? 'compact' : null);
+  }
+
+  /** The language of the site's content and of the kit's controls (`uiLocale`); both are loaded the first time. */
+  get language(): string {
+    return this.state.language;
+  }
+  set language(code: string) {
+    this.state.language = code;
+    document.documentElement.lang = code;
+    void uiLocale.use(code);
+    void useLanguage(code);
+    store('mx-monaco-docs-language', code === 'en' ? null : code);
   }
 }

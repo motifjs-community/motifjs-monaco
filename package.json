@@ -34,6 +34,9 @@
   },
   "files": [
     "dist",
+    "docs",
+    "llms.txt",
+    "llms-full.txt",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -42,6 +45,8 @@
     "dev": "vite apps/docs --port 4600",
     "build": "vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs",
     "docs:build": "vite build apps/docs",
+    "docs:texts": "node scripts/docs-texts.mjs",
+    "llms": "node scripts/build-llms.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",

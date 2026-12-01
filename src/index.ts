@@ -1,9 +1,12 @@
 export * from './components/monacoeditor';
+export * from './components/monacodiffeditor';
 export { MonacoField } from './components/monacofield/MonacoField';
 export type { MonacoFieldProps } from './components/monacofield/monaco-field-props';
 export type { EditorCreatedEventArgs } from './components/monacofield/editor-created-event-args';
 export { loadMonaco, setMonacoLoader } from './monaco/load-monaco';
 export type { MonacoApi } from './monaco/monaco-api';
 export type { MonacoEditorOptions } from './monaco/monaco-editor-options';
+export type { MonacoDiffEditorOptions } from './monaco/monaco-diff-editor-options';
+export type { StandaloneDiffEditor } from './monaco/standalone-diff-editor';
 export type { MonacoLoader } from './monaco/monaco-loader';
 export type { StandaloneEditor } from './monaco/standalone-editor';

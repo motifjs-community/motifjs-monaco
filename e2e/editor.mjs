@@ -11,6 +11,15 @@ export async function textOf(scope) {
     .join('\n');
 }
 
+/** Whether the editor inside `scope` comes to show exactly `expected`: the engine draws a change with a later frame. */
+export async function becomes(scope, expected, timeout = 5000) {
+  for (const end = Date.now() + timeout; ; ) {
+    if ((await textOf(scope)) === expected) return true;
+    if (Date.now() > end) return false;
+    await new Promise((done) => setTimeout(done, 50));
+  }
+}
+
 /** Waits until the editor inside `scope` shows `text` somewhere. */
 export async function shows(page, scope, text) {
   await page.waitForFunction(({ el, text }) => el.querySelector('.view-lines').textContent.replace(/ /g, ' ').includes(text), { el: await scope.elementHandle(), text });

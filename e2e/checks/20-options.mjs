@@ -48,7 +48,7 @@ export default async ({ page, base, check }) => {
   await toggle(states, 'Read-only');
   await typeAtEnd(page, states, 'zzz');
   await page.waitForTimeout(200);
-  check('a read-only editor takes no typing', (await textOf(states)) === original);
+  check('a read-only editor takes no typing (states)', (await textOf(states)) === original, await textOf(states));
   check('a read-only editor stays a Tab stop', (await input.getAttribute('tabindex')) === '0');
   await toggle(states, 'Read-only');
 

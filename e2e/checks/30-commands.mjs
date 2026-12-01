@@ -1,5 +1,5 @@
 // The field's methods and the engine's own API with the real engine.
-import { inputOf, shows, textOf, typeAtEnd } from '../editor.mjs';
+import { becomes, inputOf, shows, textOf, typeAtEnd } from '../editor.mjs';
 
 export default async ({ page, base, check }) => {
   await page.goto(base + 'commands', { waitUntil: 'load' });
@@ -19,17 +19,14 @@ export default async ({ page, base, check }) => {
   const formatted = await textOf(commands);
   check('format() formats the text', formatted.split('\n').length > 3 && formatted.includes('"pageSize": 50'), formatted);
   await press('Undo');
-  await shows(page, commands, '"pageSize":50');
-  check('undo() takes the formatting back', (await textOf(commands)) === original);
+  check('undo() takes the formatting back', await becomes(commands, original), await textOf(commands));
   await press('Redo');
-  await shows(page, commands, '"pageSize": 50');
-  check('redo() formats again', (await textOf(commands)) === formatted);
+  check('redo() formats again', await becomes(commands, formatted), await textOf(commands));
   await press('Insert text');
   await shows(page, commands, '"sort": "id", ');
   check('insertText() puts the text at the caret', (await textOf(commands)).includes('"sort": "id", '));
   await press('Undo');
-  await page.waitForFunction((el) => !el.querySelector('.view-lines').textContent.includes('sort'), await commands.elementHandle());
-  check('one undo takes the inserted text back', (await textOf(commands)) === formatted);
+  check('one undo takes the inserted text back', await becomes(commands, formatted), await textOf(commands));
   // Focus goes back without a click, which would put the caret and drop the selection.
   await press('Select all');
   await inputOf(commands).evaluate((el) => el.focus());

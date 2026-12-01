@@ -1,7 +1,7 @@
 // MonacoEditor with the real engine: it loads when an editor is shown, the text is bound both ways, the language
 // and the read-only state follow the state, an editor made in code works, validation shows, leaving disposes.
 
-import { shows as showsText, textOf, typeAtEnd as typeText } from '../editor.mjs';
+import { becomes, shows as showsText, textOf, typeAtEnd as typeText } from '../editor.mjs';
 
 /** The engine's own part of the build: the chunk of `monaco-editor/esm/vs`. */
 const isEngine = (path) => /\/assets\/vs-/.test(path);
@@ -62,11 +62,12 @@ export default async ({ page, base, check }) => {
   await page.getByRole('menuitemcheckbox', { name: 'json' }).click();
   await shows(followed, '"pageSize"');
   check('a new language reaches the engine', (await host.getAttribute('data-mode-id')) === 'json');
-  const before = await textOf(followed);
+  const sample = '{\n  "name": "orders",\n  "pageSize": 50,\n  "columns": ["id", "customer", "total"]\n}';
+  check('the text of the state is shown in the new language', await becomes(followed, sample), await textOf(followed));
   await followed.getByRole('button', { name: 'Read-only' }).click();
   await typeAtEnd(followed, 'zzz');
   await page.waitForTimeout(200);
-  check('a read-only editor takes no typing', (await textOf(followed)) === before);
+  check('a read-only editor takes no typing', (await textOf(followed)) === sample, await textOf(followed));
   check('the field is marked read-only', await followed.locator('.mx-monaco-editor').evaluate((field) => field.hasAttribute('data-readonly')));
 
   // An editor made in code.

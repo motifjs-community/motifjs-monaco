@@ -3,6 +3,7 @@ import { engineTheme } from '../../monaco/engine-theme';
 import type { MonacoApi } from '../../monaco/monaco-api';
 import type { MonacoEditorOptions } from '../../monaco/monaco-editor-options';
 import type { StandaloneEditor } from '../../monaco/standalone-editor';
+import { writeText } from '../../monaco/write-text';
 import { MonacoField } from '../monacofield/MonacoField';
 import type { MonacoEditorProps } from './monaco-editor-props';
 
@@ -72,13 +73,10 @@ export class MonacoEditor extends MonacoField<StandaloneEditor, MonacoEditorOpti
   protected override renderValue(value: string): void {
     const parts = this.editorParts;
     const model = this.editor?.getModel();
-    if (!model || model.getValue() === value) return;
+    if (!model) return;
     parts.writing = true;
     try {
-      // Written as an edit of its own, so the user's undo history stays and one undo takes back this write alone.
-      model.pushStackElement();
-      model.pushEditOperations([], [{ range: model.getFullModelRange(), text: value }], () => null);
-      model.pushStackElement();
+      writeText(model, value);
     } finally {
       parts.writing = false;
     }

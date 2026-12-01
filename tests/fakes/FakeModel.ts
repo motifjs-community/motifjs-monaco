@@ -6,6 +6,10 @@ export class FakeModel {
   writes = 0;
   /** What the field did to the undo history, in order: `stop` closes a step, `edit` adds to the open one. */
   history: ('stop' | 'edit')[] = [];
+  /** How many times the text was replaced outright. */
+  sets = 0;
+  /** The options of the text itself (the width of a tab …). */
+  readonly options: Record<string, unknown> = {};
   private text: string;
   private readonly listeners = new Set<() => void>();
 
@@ -43,6 +47,20 @@ export class FakeModel {
 
   onChange(listener: () => void): void {
     this.listeners.add(listener);
+  }
+
+  onDidChangeContent(listener: () => void): void {
+    this.listeners.add(listener);
+  }
+
+  /** Replaces the text outright, as the engine's `setValue` does: no step in the undo history. */
+  setValue(text: string): void {
+    this.sets++;
+    this.change(text);
+  }
+
+  updateOptions(options: Record<string, unknown>): void {
+    Object.assign(this.options, options);
   }
 
   isDisposed(): boolean {

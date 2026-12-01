@@ -30,7 +30,7 @@ specifies them; do not add scope on your own.
 - `ref` gives the component; the element is `ref.element`.
 - External resources (timers, observers, third-party instances) go to `this.motif.setDisposable`.
 
-Full rules: https://motifjs.com/llms.txt
+Full rules: <https://motifjs.com/llms.txt>
 
 ## Project-specific pitfalls
 
@@ -69,8 +69,12 @@ Full rules: https://motifjs.com/llms.txt
 
 - `src/components/monacofield/` — `MonacoField`, the base: the host part, loading, the options, the methods, dispose.
 - `src/components/monacoeditor/` — `MonacoEditor`, its props, its test, and the CSS of the fields.
+- `src/components/monacodiffeditor/` — `MonacoDiffEditor`: it makes the two texts itself and disposes them, since
+  the engine's editor of two texts leaves them to whoever made them.
 - `src/monaco/` — the engine's side: `load-monaco.ts` (the shared, replaceable loader), `engine-theme.ts`, the types.
 - `tests/fakes/` — the stand-in engine; `tests/helpers.ts` — `mountHost`, `settled`, `trackComponents`.
 - `apps/docs/` — the docs site: `main.tsx`, `app/routes.ts`, `app/pages.ts`, `layout/DocsLayout.tsx`,
   `pages/<id>/<Name>Page.tsx`, `shared/`.
-- `e2e/docs-smoke.mjs` — axe on every page, then every `e2e/checks/NN-<page>.mjs`.
+- `e2e/docs-smoke.mjs` — axe on every page, then every `e2e/checks/NN-<page>.mjs`; `e2e/editor.mjs` reads and
+  types into an editor. The engine draws a change with a later frame: wait for the text (`becomes`, `shows`) before
+  comparing it, and count the checks that ran, not only the ones that failed.

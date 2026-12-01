@@ -94,9 +94,10 @@ try {
 
   // Each page's own checks: e2e/checks/*.mjs, in name order.
   for (const file of readdirSync(join(root, 'e2e', 'checks')).filter((f) => f.endsWith('.mjs')).sort()) {
-    const run = (await import(pathToFileURL(join(root, 'e2e', 'checks', file)).href)).default;
     await page.setViewportSize({ width: 1280, height: 900 });
     try {
+      // A check file that does not load is a failed check, not the end of the run.
+      const run = (await import(pathToFileURL(join(root, 'e2e', 'checks', file)).href)).default;
       await run({ page, base, check });
     } catch (e) {
       check(`${file} ran to the end`, false, String(e).slice(0, 400));

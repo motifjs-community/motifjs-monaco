@@ -4,7 +4,7 @@ import { FakeModel } from './FakeModel';
 export class FakeEditor {
   readonly element: HTMLElement;
   readonly options: Record<string, unknown>;
-  readonly model: FakeModel;
+  model: FakeModel;
   disposed = false;
   focused = false;
   /** The ids of the actions the editor has, with how many times each ran. */

@@ -100,6 +100,8 @@ alone: a language the app has not registered itself is then shown as plain text.
 | `onEditorCreated` | event | Once, with the engine's editor and its API: the place to add actions, keys and providers |
 | `editor`, `monaco`, `focused` | properties | The engine's editor and API (`null` until loaded); whether the text has focus |
 | `format()`, `insertText()`, `selectAll()`, `undo()`, `redo()`, `runAction()`, `whenReady()` | methods | What an app's own toolbar calls |
+| `MonacoDiffEditor` | class component | Two texts and what differs between them: `original`, and the value the user edits |
+| `originalLabel`, `sideBySide`, `onDiffUpdated`, `changeCount`, `goToNextChange()`, `goToPreviousChange()` | diff members | The name of the original text, the layout, the number of changes and moving between them |
 | `MonacoField` | class | The base of the fields of this package |
 | `setMonacoLoader(loader)` | function | Replaces how the engine is loaded |
 | `loadMonaco()` | function | The engine, loaded on the first call |

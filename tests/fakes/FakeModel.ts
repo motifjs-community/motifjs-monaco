@@ -1,0 +1,54 @@
+/** The engine's text model, as far as the editor field uses it. */
+export class FakeModel {
+  language: string;
+  disposed = false;
+  /** How many times the field wrote a text into the model. */
+  writes = 0;
+  /** What the field did to the undo history, in order: `stop` closes a step, `edit` adds to the open one. */
+  history: ('stop' | 'edit')[] = [];
+  private text: string;
+  private readonly listeners = new Set<() => void>();
+
+  constructor(text: string, language: string) {
+    this.text = text;
+    this.language = language;
+  }
+
+  getValue(): string {
+    return this.text;
+  }
+
+  getFullModelRange(): object {
+    return {};
+  }
+
+  pushStackElement(): void {
+    this.history.push('stop');
+  }
+
+  pushEditOperations(_before: unknown, edits: { text: string }[]): null {
+    this.writes++;
+    this.history.push('edit');
+    this.change(edits[0].text);
+    return null;
+  }
+
+  /** The text changes and whoever listens hears it: what the user's typing does. */
+  change(text: string): void {
+    this.text = text;
+    for (const listener of [...this.listeners]) listener();
+  }
+
+  onChange(listener: () => void): void {
+    this.listeners.add(listener);
+  }
+
+  isDisposed(): boolean {
+    return this.disposed;
+  }
+
+  dispose(): void {
+    this.disposed = true;
+    this.listeners.clear();
+  }
+}

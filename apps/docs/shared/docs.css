@@ -1,0 +1,201 @@
+/* The docs chrome: a top bar over one column of pages. Colors, type, spaces and corners are the design system's. */
+:root {
+  --docs-topbar: 3.5rem;
+  --docs-page: 60rem;
+}
+
+.docs-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-block-size: 100vh;
+}
+
+.docs-skip {
+  position: absolute;
+  inset-block-start: var(--mx-space-2);
+  inset-inline-start: var(--mx-space-2);
+  z-index: var(--mx-z-toast);
+  padding: var(--mx-space-2) var(--mx-space-3);
+  background: var(--mx-color-bg-surface);
+  border-radius: var(--mx-radius-md);
+}
+
+.docs-skip:not(:focus) {
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.docs-topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--mx-z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--mx-space-6);
+  min-block-size: var(--docs-topbar);
+  padding-inline: var(--mx-space-6);
+  background: var(--mx-color-bg-surface);
+  border-block-end: var(--mx-border-width-1) solid var(--mx-color-stroke-divider);
+}
+
+.docs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mx-space-2);
+  font-size: var(--mx-font-size-body-large);
+  font-weight: var(--mx-font-weight-medium);
+  white-space: nowrap;
+  color: var(--mx-color-fg-primary);
+  text-decoration: none;
+}
+
+.docs-brand img {
+  inline-size: var(--mx-icon-size-lg);
+  block-size: var(--mx-icon-size-lg);
+}
+
+.docs-topnav {
+  display: flex;
+  gap: var(--mx-space-5);
+}
+
+.docs-topnav a {
+  color: var(--mx-color-fg-secondary);
+  text-decoration: none;
+}
+
+.docs-topnav a[aria-current='page'] {
+  font-weight: var(--mx-font-weight-semibold);
+  color: var(--mx-color-fg-primary);
+}
+
+.docs-topbar__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--mx-space-1);
+  margin-inline-start: auto;
+}
+
+.docs-topbar__link {
+  padding-inline: var(--mx-space-2);
+  color: var(--mx-color-fg-secondary);
+  text-decoration: none;
+}
+
+.docs-main {
+  inline-size: 100%;
+  max-inline-size: var(--docs-page);
+  margin-inline: auto;
+  padding-block: var(--mx-space-8) var(--mx-space-16);
+  padding-inline: var(--mx-space-6);
+}
+
+.docs-main:focus {
+  outline-style: none;
+}
+
+.docs-pagehead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--mx-space-3);
+  margin-block-end: var(--mx-space-6);
+}
+
+.docs-pagehead h1 {
+  margin: 0;
+}
+
+.docs-pagehead__version {
+  font-family: var(--mx-font-family-mono);
+  font-size: var(--mx-font-size-caption);
+  color: var(--mx-color-fg-secondary);
+}
+
+.docs-article {
+  display: grid;
+  gap: var(--mx-space-6);
+}
+
+.docs-article > .lead {
+  margin: 0;
+  font-size: var(--mx-font-size-body-large);
+  line-height: var(--mx-font-line-body-large);
+}
+
+.docs-section {
+  min-inline-size: 0;
+  padding: var(--mx-space-6) var(--mx-space-8);
+  background: var(--mx-color-bg-surface);
+  border: var(--mx-border-width-1) solid var(--mx-color-stroke-card);
+  border-radius: var(--mx-radius-lg);
+  box-shadow: var(--mx-shadow-2);
+}
+
+.docs-section > h2 {
+  margin-block: 0 var(--mx-space-3);
+}
+
+.docs-example {
+  margin-block: var(--mx-space-5);
+}
+
+.docs-example__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mx-space-3);
+  min-block-size: var(--mx-control-height-md);
+  border-block-end: var(--mx-border-width-1) solid var(--mx-color-stroke-divider);
+}
+
+.docs-example__title {
+  margin: 0;
+  font-size: var(--mx-font-size-body);
+  font-weight: var(--mx-font-weight-semibold);
+}
+
+.docs-example__stage {
+  padding-block: var(--mx-space-5);
+}
+
+.docs-code {
+  margin-block: var(--mx-space-3);
+  padding: var(--mx-space-3) var(--mx-space-5);
+  overflow: auto;
+  font-family: var(--mx-font-family-mono);
+  font-size: var(--mx-font-size-caption);
+  line-height: var(--mx-font-line-body);
+  background: var(--mx-color-bg-layer);
+  border-radius: var(--mx-radius-md);
+}
+
+.docs-table {
+  overflow-x: auto;
+}
+
+.docs-table table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.docs-table th,
+.docs-table td {
+  padding: var(--mx-space-2) var(--mx-space-3);
+  text-align: start;
+  vertical-align: top;
+  border-block-end: var(--mx-border-width-1) solid var(--mx-color-stroke-divider);
+}
+
+.docs-table th {
+  font-weight: var(--mx-font-weight-semibold);
+  color: var(--mx-color-fg-secondary);
+}
+
+.docs-log {
+  color: var(--mx-color-fg-secondary);
+}

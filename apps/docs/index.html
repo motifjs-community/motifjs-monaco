@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@motifx-community/monaco docs</title>
+    <meta
+      name="description"
+      content="The Monaco code editor for MotifJS (@motifx-community/monaco): a field of @motifx-community/ui, with live examples and its API."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Restore design language/theme/density before first paint to avoid a flash.
+      try {
+        var i = localStorage.getItem('mx-monaco-docs-design-language');
+        if (i) document.documentElement.dataset.designLanguage = i;
+        var t = localStorage.getItem('mx-monaco-docs-theme');
+        if (t) document.documentElement.dataset.theme = t;
+        var d = localStorage.getItem('mx-monaco-docs-density');
+        if (d) document.documentElement.dataset.density = d;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

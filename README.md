@@ -1,0 +1,109 @@
+# @motifx-community/monaco
+
+[![CI](https://github.com/motifjs-community/motifjs-monaco/actions/workflows/ci.yml/badge.svg)](https://github.com/motifjs-community/motifjs-monaco/actions/workflows/ci.yml)
+[![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+The Monaco code editor for **MotifJS** (`@motifx/core`), as a field of
+[`@motifx-community/ui`](https://github.com/motifjs-community/motifjs-ui). `MonacoEditor` is labelled, bound, validated
+and laid out like every other editor of the kit; the text inside is edited by the `monaco-editor` engine.
+
+> **In development**: not published yet. The API may change before the first release.
+
+## Install
+
+```sh
+npm i @motifx/core@next @motifx-community/ui@beta @motifx-community/monaco monaco-editor
+npm i -D @motifx/compiler@next
+```
+
+The kit and the editor engine are peer dependencies: the app holds one copy of each and chooses the version of the
+engine. The styles of this package come after the kit's:
+
+```ts
+import '@motifx-community/ui/styles.css';
+import '@motifx-community/monaco/styles.css';
+```
+
+## Workers
+
+The engine does its heavy work in web workers, which the app hands over once, before the first editor is shown. With
+Vite, a `?worker` import is the worker's constructor:
+
+```ts
+import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker';
+import CssWorker from 'monaco-editor/languages/features/css/css.worker.js?worker';
+import HtmlWorker from 'monaco-editor/languages/features/html/html.worker.js?worker';
+import JsonWorker from 'monaco-editor/languages/features/json/json.worker.js?worker';
+import TsWorker from 'monaco-editor/languages/features/typescript/ts.worker.js?worker';
+
+export function provideMonacoWorkers(): void {
+  self.MonacoEnvironment = {
+    getWorker(_id, label) {
+      if (label === 'json') return new JsonWorker();
+      if (label === 'css' || label === 'scss' || label === 'less') return new CssWorker();
+      if (label === 'html' || label === 'handlebars' || label === 'razor') return new HtmlWorker();
+      if (label === 'typescript' || label === 'javascript') return new TsWorker();
+      return new EditorWorker();
+    },
+  };
+}
+```
+
+Call `provideMonacoWorkers()` where the app starts.
+
+## Use
+
+```tsx
+import { Component, reactive } from '@motifx/core';
+import { MonacoEditor } from '@motifx-community/monaco';
+
+export class QueryPage extends Component<HTMLDivElement> {
+  state = reactive({ query: 'select 1' });
+
+  view() {
+    return <MonacoEditor label="Query" language="sql" height="16rem" x-model={() => this.state.query} />;
+  }
+}
+```
+
+Or programmatically:
+
+```ts
+const script = new MonacoEditor({ label: 'Script', language: 'typescript' });
+panel.controls.add(script);
+script.value = 'export const answer = 42;';
+```
+
+## Concepts
+
+**A field of the kit.** `MonacoEditor` extends the kit's `Field<string>`: `label`, `helpText`, `readOnly`, `required`,
+`rules` and `validate()` work as they do for a `TextBox`.
+
+**The value is the text.** `x-model` binds it in both directions. What the user types is written to the state as it is
+typed; a text changed in the state is written into the editor as one edit of its own, so the user's undo history stays.
+
+**Every prop takes a value or a function.** `language={() => state.language}` is followed; nothing is drawn again.
+
+**The engine is loaded when the first editor is shown**, in a part of its own, and every editor shares it. By default
+that is the whole `monaco-editor` module. `setMonacoLoader(() => import('monaco-editor/editor'))` loads the editor API
+alone: a language the app has not registered itself is then shown as plain text.
+
+## API
+
+| Export | Kind | Description |
+| --- | --- | --- |
+| `MonacoEditor` | class component | The editor as a field |
+| `MonacoEditorProps` | type | `FieldProps<string>` plus `language` and `height` |
+| `MonacoEditor.editor` | property | The engine's editor object, `null` until the engine is loaded and the field is in the page |
+| `setMonacoLoader(loader)` | function | Replaces how the engine is loaded |
+| `loadMonaco()` | function | The engine, loaded on the first call |
+
+## Develop
+
+`npm install`, then `npm run dev` starts the docs site (a MotifJS app) on port 4600. `npm run check` runs the type check,
+`motif-lint`, stylelint, the tests and both builds. `npm run e2e` checks the built docs in a real Chrome, with the real
+engine. See [AGENTS.md](AGENTS.md).
+
+## License
+
+[MIT](LICENSE)

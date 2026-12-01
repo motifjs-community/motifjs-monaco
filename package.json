@@ -1,0 +1,84 @@
+{
+  "name": "@motifx-community/monaco",
+  "version": "0.0.0",
+  "description": "Monaco code editor for MotifJS (@motifx/core), as a field of @motifx-community/ui",
+  "keywords": [
+    "motifjs",
+    "motifx",
+    "motif",
+    "ui",
+    "monaco",
+    "code-editor"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/motifjs-community/motifjs-monaco.git"
+  },
+  "homepage": "https://motifjs.com/docs/monaco",
+  "bugs": {
+    "url": "https://github.com/motifjs-community/motifjs-monaco/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite apps/docs --port 4600",
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs",
+    "docs:build": "vite build apps/docs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint:jsx": "motif-lint",
+    "lint:css": "stylelint \"src/**/*.css\" \"apps/docs/**/*.css\"",
+    "e2e": "node e2e/docs-smoke.mjs",
+    "check": "npm run typecheck && npm run lint:jsx && npm run lint:css && npm test && npm run build && npm run docs:build",
+    "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "@motifx-community/design-system": "^0.1.0-beta.4",
+    "@motifx-community/ui": "^0.1.0-beta.23",
+    "@motifx/core": "^1.2.0-rc.31",
+    "monaco-editor": "^0.58.0"
+  },
+  "devDependencies": {
+    "@motifx-community/data": "0.1.0-beta.3",
+    "@motifx-community/design-system": "0.1.0-beta.4",
+    "@motifx-community/i18n": "0.1.0-beta.0",
+    "@motifx-community/ui": "0.1.0-beta.23",
+    "@motifx/compiler": "1.2.0-rc.31",
+    "@motifx/core": "1.2.0-rc.31",
+    "@types/node": "^24.19.1",
+    "axe-core": "^4.14.1",
+    "jsdom": "^30.1.2",
+    "monaco-editor": "0.58.0",
+    "stylelint": "^17.16.0",
+    "stylelint-declaration-strict-value": "^1.13.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.2",
+    "vitest": "^5.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta"
+  }
+}

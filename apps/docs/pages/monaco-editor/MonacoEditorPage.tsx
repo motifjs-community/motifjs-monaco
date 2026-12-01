@@ -1,0 +1,107 @@
+import { ApiTable } from '../../shared/ApiTable';
+import { Example } from '../../shared/Example';
+import { Section } from '../../shared/Section';
+import Bound from './examples/Bound';
+import boundSource from './examples/Bound.tsx?raw';
+import LanguageAndReadOnly from './examples/LanguageAndReadOnly';
+import languageSource from './examples/LanguageAndReadOnly.tsx?raw';
+import Programmatic from './examples/Programmatic';
+import programmaticSource from './examples/Programmatic.tsx?raw';
+import Validation from './examples/Validation';
+import validationSource from './examples/Validation.tsx?raw';
+
+const PROPS = [
+  ['value', 'Bind<string>', "''", 'The text. x-model provides two-way binding.'],
+  ['language', 'Bind<string>', "'plaintext'", 'The language of the text, an id the engine knows: typescript, json, sql and the others it registers.'],
+  ['height', 'Bind<string>', '20rem', 'The height of the editor, as a CSS length.'],
+  ['label, labelMode, helpText, hint', 'see Field', '', 'The parts every field has.'],
+  ['readOnly, required, size, variant, stretch', 'see Field', '', 'The states and the appearance every field has. stretch is on unless it is given.'],
+  ['rules, error, validateOn, validationGroup', 'see Field', '', 'Validation works as it does for every field.'],
+];
+
+const PROPERTIES = [
+  ['every prop above', 'read/write, reactive', 'Takes a value or a function, as the prop does.'],
+  ['editor', 'read-only', "The engine's editor object, once the engine is loaded and the field is in the page; null before that."],
+  ['isValid, validationMessage, validating', 'read-only, reactive', 'The result of validation.'],
+];
+
+const METHODS = [
+  ['focus()', 'boolean', 'Puts focus in the editor. Returns false before the engine is loaded.'],
+  ['validate()', 'Promise<boolean>', 'Validates the value and shows the result.'],
+  ['resetValidation()', 'void', 'Clears the result of earlier validation.'],
+];
+
+const EVENTS = [
+  ['onValueChanged(e)', 'Occurs when the value changes. e: { value, previousValue, byUser, source }.'],
+  ['onValidated(e)', 'Occurs when validation finishes. e: { valid, message, source }.'],
+];
+
+export default function MonacoEditorPage() {
+  return (
+    <>
+      <p class="lead">
+        A code editor as a field: the Monaco editor in the box of a field, with the label, the help line and the validation every field of the kit has.
+        The value is the text.
+      </p>
+
+      <Section anchor="binding" title="Binding">
+        <p>
+          <code>x-model</code> binds the text in both directions. What the user types is written to the state as it is typed, and a text changed in
+          the state is written into the editor as an edit, so the undo history of the user stays.
+        </p>
+        <Example title="One text, two fields" code={boundSource}>
+          <Bound />
+        </Example>
+      </Section>
+
+      <Section anchor="language" title="Language and read-only">
+        <p>
+          <code>language</code> and <code>readOnly</code> take a value or a function, as every prop does. A function is followed: the editor changes
+          when the state does.
+        </p>
+        <Example title="Following the state" code={languageSource}>
+          <LanguageAndReadOnly />
+        </Example>
+      </Section>
+
+      <Section anchor="programmatic" title="Programmatic use">
+        <p>
+          An editor is an object: create it with <code>new</code>, add it to a container and set its properties. The engine is loaded when the first
+          editor is shown, so a page that shows none never loads it.
+        </p>
+        <Example title="Created with new" code={programmaticSource}>
+          <Programmatic />
+        </Example>
+      </Section>
+
+      <Section anchor="validation" title="Validation">
+        <p>
+          The editor is validated as every field is: <code>required</code>, <code>rules</code>, an <code>error</code> from outside, alone or in a{' '}
+          <code>ValidationGroup</code>.
+        </p>
+        <Example title="A required editor with a rule" code={validationSource}>
+          <Validation />
+        </Example>
+      </Section>
+
+      <Section anchor="appearance" title="Appearance">
+        <p>
+          The label, the box and the line under it are the field's, and take the design language, the theme and the density of the page. The text
+          inside is drawn by the engine with one of its own themes, chosen from the theme of the page when the editor is created: light, dark or high
+          contrast. An editor already on the page keeps that theme when the page changes its own.
+        </p>
+      </Section>
+
+      <Section anchor="api" title="API">
+        <h3>Props</h3>
+        <ApiTable head={['Prop', 'Type', 'Default', 'Description']} rows={PROPS} />
+        <h3>Properties</h3>
+        <ApiTable head={['Property', 'Access', 'Description']} rows={PROPERTIES} />
+        <h3>Methods</h3>
+        <ApiTable head={['Method', 'Returns', 'Description']} rows={METHODS} />
+        <h3>Events</h3>
+        <ApiTable head={['Event', 'Description']} rows={EVENTS} />
+      </Section>
+    </>
+  );
+}

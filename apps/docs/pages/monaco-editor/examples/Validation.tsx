@@ -2,18 +2,9 @@ import { reactive } from '@motifx/core';
 import { MonacoEditor } from '@motifx-community/monaco';
 import { Button, Stack, type ValidationRule } from '@motifx-community/ui';
 
-function isJson(text: string): boolean {
-  try {
-    JSON.parse(text);
-    return true;
-  } catch {
-    return false;
-  }
-}
+const RULES: ValidationRule<string>[] = [{ type: 'length', max: 200, message: 'Keep the settings under 200 characters.' }];
 
-const RULES: ValidationRule<string>[] = [{ type: 'custom', check: isJson, message: 'Enter valid JSON.' }];
-
-/** A required editor with a rule of its own: validated like every other field. */
+/** A required editor with a rule of its own: validated like every other field, and an error in the JSON fails it too. */
 export default function Validation() {
   const s = reactive({ settings: '', result: '' });
   let field: MonacoEditor | null = null;

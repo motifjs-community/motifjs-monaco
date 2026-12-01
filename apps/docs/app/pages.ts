@@ -7,6 +7,7 @@ export const PAGES = [
   { id: 'options', label: 'Options', title: 'Options and states', path: '/options' },
   { id: 'commands', label: 'Commands', title: 'Commands and the engine', path: '/commands' },
   { id: 'problems', label: 'Problems', title: 'Markers and problems', path: '/problems' },
+  { id: 'theme', label: 'Theme', title: 'Theme and tokens', path: '/theme' },
 ] as const;
 
 export type PageId = (typeof PAGES)[number]['id'];

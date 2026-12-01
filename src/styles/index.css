@@ -1,1 +1,3 @@
+@import './tokens.css';
+@import '../components/monacofield/monacofield.css';
 @import '../components/monacoeditor/monacoeditor.css';

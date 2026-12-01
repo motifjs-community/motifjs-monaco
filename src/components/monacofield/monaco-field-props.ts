@@ -28,6 +28,16 @@ export interface MonacoFieldProps<TEditor, TOptions> extends FieldProps<string> 
   editorOptions?: Bind<TOptions>;
   /** Places in the text to mark as errors, warnings or notes: what the server found, a check of the app's own. */
   markers?: Bind<readonly MonacoMarker[]>;
+  /**
+   * An error in the text makes the field invalid, with the error's message: one of `markers`, or one a language
+   * service of the engine found. `false` leaves the problems out of the validation. The default is `true`.
+   */
+  checkProblems?: Bind<boolean>;
+  /**
+   * The name of a theme of the engine to show instead of the one the field makes from the look: a built-in one
+   * (`'vs-dark'`) or one defined with the engine's `defineTheme`. The engine has one theme for the whole page.
+   */
+  theme?: Bind<string | undefined>;
   onEditorCreated?: (e: EditorCreatedEventArgs<TEditor>) => void;
   onProblemsChanged?: (e: ProblemsChangedEventArgs) => void;
 }

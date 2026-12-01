@@ -1,9 +1,11 @@
 import { resolveTheme } from '@motifx-community/design-system';
 
-/** The engine's built-in theme for the theme the page shows. */
-export function engineTheme(): string {
+/**
+ * What the engine's theme starts from: whether the page shows a dark theme, and whether it is the high contrast
+ * one. The colors themselves come from the field's tokens (look-theme.ts); this decides the engine's defaults for
+ * what no token gives.
+ */
+export function pageTheme(): { dark: boolean; highContrast: boolean } {
   const theme = resolveTheme();
-  if (theme === 'dark') return 'vs-dark';
-  if (theme === 'high-contrast') return 'hc-black';
-  return 'vs';
+  return { dark: theme !== 'light', highContrast: theme === 'high-contrast' };
 }

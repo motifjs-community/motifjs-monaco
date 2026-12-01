@@ -1,0 +1,61 @@
+/* The tokens of the fields of this package (MonacoEditor, MonacoDiffEditor). Each takes its value from the design
+   system, the same way the kit's own text pieces do (keyword: accent, text: success, number: caution), so the editor
+   follows the design language, the theme and the density of the place it stands in. Set one on any element to change
+   it for the editors inside. They are declared again at every place the look can change, so each resolves against the
+   colors of that place. */
+@layer mx.components {
+  :root,
+  [data-theme],
+  [data-design-language],
+  [data-density] {
+    --mx-monaco-editor-height: 20rem;
+    --mx-monaco-editor-font-family: var(--mx-font-family-mono);
+    --mx-monaco-editor-font-size: var(--mx-font-size-body);
+    --mx-monaco-editor-line-height: var(--mx-font-line-body);
+    --mx-monaco-editor-disabled-opacity: var(--mx-opacity-disabled);
+    --mx-monaco-editor-bg: var(--mx-color-bg-surface);
+    --mx-monaco-editor-color: var(--mx-color-fg-primary);
+    --mx-monaco-editor-selection-color: var(--mx-color-accent-solid);
+    --mx-monaco-editor-selection-opacity: 0.2;
+    --mx-monaco-editor-caret-color: var(--mx-color-fg-primary);
+    --mx-monaco-editor-line-bg: var(--mx-color-fill-subtle-secondary);
+    --mx-monaco-editor-line-number-color: var(--mx-color-fg-secondary);
+    --mx-monaco-editor-line-number-active-color: var(--mx-color-fg-primary);
+    --mx-monaco-editor-guide-color: var(--mx-color-stroke-divider);
+    --mx-monaco-editor-guide-active-color: var(--mx-color-stroke-control-strong);
+    --mx-monaco-editor-whitespace-color: var(--mx-color-fg-disabled);
+    --mx-monaco-editor-placeholder-color: var(--mx-color-fg-secondary);
+    --mx-monaco-editor-match-color: var(--mx-color-caution-solid);
+    --mx-monaco-editor-match-opacity: 0.25;
+    --mx-monaco-editor-match-border-color: var(--mx-color-accent-solid);
+    --mx-monaco-editor-bracket-bg: var(--mx-color-fill-subtle-secondary);
+    --mx-monaco-editor-bracket-border-color: var(--mx-color-stroke-control-strong);
+    --mx-monaco-editor-link-color: var(--mx-color-accent-fg);
+    --mx-monaco-editor-widget-bg: var(--mx-color-bg-card);
+    --mx-monaco-editor-widget-color: var(--mx-color-fg-primary);
+    --mx-monaco-editor-widget-border-color: var(--mx-color-stroke-card);
+    --mx-monaco-editor-widget-selected-bg: var(--mx-color-accent-subtle);
+    --mx-monaco-editor-widget-selected-color: var(--mx-color-accent-on-subtle);
+    --mx-monaco-editor-focus-color: var(--mx-focus-ring-color);
+    --mx-monaco-editor-scrollbar-color: var(--mx-color-stroke-control-secondary);
+    --mx-monaco-editor-scrollbar-hover-color: var(--mx-color-stroke-control-strong);
+    --mx-monaco-editor-error-color: var(--mx-color-danger-fg);
+    --mx-monaco-editor-warning-color: var(--mx-color-caution-fg);
+    --mx-monaco-editor-info-color: var(--mx-color-fg-secondary);
+    --mx-monaco-editor-inserted-color: var(--mx-color-success-solid);
+    --mx-monaco-editor-removed-color: var(--mx-color-danger-solid);
+    --mx-monaco-editor-diff-line-opacity: 0.12;
+    --mx-monaco-editor-diff-mark-width: var(--mx-border-width-2);
+    --mx-monaco-editor-piece-keyword-color: var(--mx-color-accent-fg);
+    --mx-monaco-editor-piece-text-color: var(--mx-color-success-fg);
+    --mx-monaco-editor-piece-number-color: var(--mx-color-caution-fg);
+    --mx-monaco-editor-piece-constant-color: var(--mx-color-accent-fg);
+    --mx-monaco-editor-piece-operator-color: var(--mx-color-fg-secondary);
+    --mx-monaco-editor-piece-punct-color: var(--mx-color-fg-secondary);
+    --mx-monaco-editor-piece-comment-color: var(--mx-color-fg-secondary);
+    --mx-monaco-editor-piece-type-color: var(--mx-color-fg-primary);
+    --mx-monaco-editor-piece-name-color: var(--mx-color-fg-primary);
+    --mx-monaco-editor-piece-tag-color: var(--mx-color-accent-fg);
+    --mx-monaco-editor-piece-error-color: var(--mx-color-danger-fg);
+  }
+}

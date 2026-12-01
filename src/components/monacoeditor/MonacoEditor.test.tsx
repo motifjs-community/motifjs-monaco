@@ -174,7 +174,7 @@ describe('MonacoEditor', () => {
     expect(options.tabIndex).toBe(-1);
   });
 
-  it('takes no typing once focus arrives while what holds it is disabled', async () => {
+  it('takes no typing as soon as what holds it is disabled, and says so to screen readers', async () => {
     const state = reactive({ off: false });
     const field = new MonacoEditor({ value: 'x' });
     const holder = (<Stack enabled={() => !state.off} />) as Stack;
@@ -182,16 +182,28 @@ describe('MonacoEditor', () => {
     hosts.push(mountHost(holder));
     await settled();
     const editor = monaco.last;
+    const host = field.element.querySelector('.mx-monaco-field__host')!;
     state.off = true;
     await settled();
     expect(field.isEnabled).toBe(false);
-    // The engine's own text area can still be reached: the field learns of it there.
-    editor.focus();
+    expect(field.enabled).toBe(true);
     expect(editor.options).toMatchObject({ readOnly: true, domReadOnly: true, tabIndex: -1 });
+    expect(host.getAttribute('aria-disabled')).toBe('true');
     state.off = false;
     await settled();
-    editor.focus();
     expect(editor.options).toMatchObject({ readOnly: false, domReadOnly: false, tabIndex: 0 });
+    expect(host.hasAttribute('aria-disabled')).toBe(false);
+  });
+
+  it('is made unusable when it is placed into a holder that is disabled already', async () => {
+    const holder = (<Stack enabled={false} />) as Stack;
+    hosts.push(mountHost(holder));
+    await settled();
+    const field = new MonacoEditor({ value: 'x' });
+    holder.controls.add(field);
+    await settled();
+    expect(monaco.last.options).toMatchObject({ readOnly: true, tabIndex: -1 });
+    expect(field.focus()).toBe(false);
   });
 
   it('runs the engine’s actions, and says when there is none', async () => {

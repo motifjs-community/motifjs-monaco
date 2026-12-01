@@ -86,7 +86,15 @@ typed; a text changed in the state is written into the editor as one edit of its
 
 **The engine is loaded when the first editor is shown**, in a part of its own, and every editor shares it. By default
 that is the whole `monaco-editor` module. `setMonacoLoader(() => import('monaco-editor/editor'))` loads the editor API
-alone: a language the app has not registered itself is then shown as plain text.
+alone: a language the app has not registered itself is then shown as plain text. The engine's own texts (menus,
+commands, the find box) are loaded in the language the kit shows at that moment.
+
+**The look is the kit's.** The engine draws with a theme the field makes from tokens (`--mx-monaco-editor-*`), each
+taken from the design system: the editor follows the design language, the theme and the density of the page, live.
+Set a token on any element to change a color for the editors inside; `theme` names a theme of the engine instead.
+
+**An error in the text fails the field.** A marker of error severity, the app's own or one a language service found,
+makes the field invalid with the error's message. `checkProblems={false}` turns that off.
 
 ## API
 
@@ -96,7 +104,9 @@ alone: a language the app has not registered itself is then shown as plain text.
 | `language`, `height`, `placeholder` | props | The language of the text, the height of the editor, the text shown while it is empty |
 | `lineNumbers`, `minimap`, `wordWrap`, `tabSize` | props | The engine's options most forms change; not given, they are the engine's |
 | `editorOptions` | prop | Any other option of the engine, a value or a function |
-| `readOnly`, `enabled`, `tabStop` | props | A disabled editor takes no typing and no Tab stop, also when its container is disabled |
+| `readOnly`, `enabled`, `visible`, `tabStop` | props | A disabled editor takes no typing and no Tab stop, also when its container is disabled |
+| `theme` | prop | A theme of the engine to show instead of the one made from the look |
+| `checkProblems` | prop | Whether an error in the text makes the field invalid; `true` unless given |
 | `onEditorCreated` | event | Once, with the engine's editor and its API: the place to add actions, keys and providers |
 | `editor`, `monaco`, `focused` | properties | The engine's editor and API (`null` until loaded); whether the text has focus |
 | `format()`, `insertText()`, `selectAll()`, `undo()`, `redo()`, `runAction()`, `whenReady()` | methods | What an app's own toolbar calls |

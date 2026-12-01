@@ -6,7 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-Needs `@motifx/core` 1.2.0-rc.31, `@motifx-community/ui` 0.1.0-beta.23 and `monaco-editor` 0.58.
+Needs `@motifx/core` 1.2.0-rc.31, `@motifx-community/ui` 0.1.0-beta.24, `@motifx-community/design-system` 0.1.0-beta.4
+and `monaco-editor` 0.58.
 
 ### Added
 
@@ -19,8 +20,19 @@ Needs `@motifx/core` 1.2.0-rc.31, `@motifx-community/ui` 0.1.0-beta.23 and `mona
 - `onEditorCreated`, `whenReady()`, `editor` and `monaco`: the engine's editor and API, from the moment the editor is
   created.
 - `format()`, `insertText()`, `selectAll()`, `undo()`, `redo()` and `runAction()`.
-- A disabled editor takes no typing and no Tab stop, also when a container that holds it is disabled; `tabStop`;
-  `focused`; the engine's text area says when the field is required.
+- A disabled editor takes no typing and no Tab stop, is drawn dimmed and says so to screen readers; a container that
+  is disabled disables the editors in it at once. `tabStop`; `focused`; `visible`; the engine's text area says when
+  the field is required.
+- The theme: the engine draws with a theme the field makes from the look of the place it stands in, and makes again
+  when the design language, the theme or the density changes, or the system's theme does. Every color is a token
+  (`--mx-monaco-editor-*`, each from a design system token), and so are the font and the height; the colors of the
+  text follow the kit's own text pieces. `theme` names a theme of the engine to show instead; `refresh()` reads the
+  tokens again.
+- An error in the text makes the field invalid, with the error's own message: one of `markers`, or one a language
+  service of the engine found. A field that was validated checks itself again when its problems change.
+  `checkProblems` set to `false` leaves the problems out.
+- The engine's own texts (menus, commands, the find box) are in the language the kit shows when the engine is
+  loaded, for the thirteen languages the engine has.
 - `markers`: places in the text the app marks as errors, warnings or notes. `problems` and `onProblemsChanged`: every
   marker the text carries, the ones the engine's language services found as well.
 - `path` and `closePath()`: one editor for several documents. Each path is a text of its own, with its undo history

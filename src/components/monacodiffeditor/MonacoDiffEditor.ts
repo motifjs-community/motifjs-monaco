@@ -1,5 +1,4 @@
 import { Emitter, type Bind, type Event as MotifEvent, type IBaseProp } from '@motifx/core';
-import { engineTheme } from '../../monaco/engine-theme';
 import type { MonacoApi } from '../../monaco/monaco-api';
 import type { MonacoDiffEditorOptions } from '../../monaco/monaco-diff-editor-options';
 import type { StandaloneDiffEditor } from '../../monaco/standalone-diff-editor';
@@ -96,7 +95,7 @@ export class MonacoDiffEditor extends MonacoField<StandaloneDiffEditor, MonacoDi
 
   protected override createEngine(monaco: MonacoApi, host: HTMLElement, options: MonacoDiffEditorOptions): StandaloneDiffEditor {
     const parts = this.diffParts;
-    const editor = monaco.editor.createDiffEditor(host, { ...options, theme: engineTheme() });
+    const editor = monaco.editor.createDiffEditor(host, options);
     const language = this.peekProperty<string>('language') ?? 'plaintext';
     const original = monaco.editor.createModel(this.peekProperty<string>('original') ?? '', language);
     const modified = monaco.editor.createModel(this.peekValue(), language);
@@ -104,6 +103,7 @@ export class MonacoDiffEditor extends MonacoField<StandaloneDiffEditor, MonacoDi
     this.applyTabSize(editor, options);
     this.applyNames(editor, options);
     modified.onDidChangeContent(() => {
+      this.textChanged();
       if (!parts.writing) this.commit(modified.getValue());
     });
     editor.onDidUpdateDiff(() => parts.updated.fire({ changes: editor.getLineChanges()?.length ?? 0, source: this }));

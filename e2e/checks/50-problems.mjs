@@ -38,4 +38,32 @@ export default async ({ page, base, check }) => {
   check('the text is valid JSON now', await becomes(example, '42'), await textOf(example));
   await says('0 problem(s)');
   check('no problem is left', (await items.count()) === 0);
+
+  // Errors and validation: an error in the text fails the field, which then follows its problems.
+  const invalid = page.locator('.docs-example').nth(1);
+  const field = invalid.locator('.mx-monaco-editor');
+  const result = invalid.locator('.docs-log');
+  const marked = async (on) => page.waitForFunction(({ el, on }) => el.hasAttribute('data-invalid') === on, { el: await field.elementHandle(), on });
+  await invalid.locator('.squiggly-error').first().waitFor();
+  check('a text with an error is not shown as invalid before it is validated', !(await field.evaluate((el) => el.hasAttribute('data-invalid'))));
+  await invalid.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.waitForFunction((el) => el.textContent === 'Not saved.', await result.elementHandle());
+  await marked(true);
+  const message = await field.locator('.mx-field__message').textContent();
+  check('validate() fails on an error the language service found, with its message', /expected/i.test(message), message);
+
+  await invalid.locator('.view-lines').click();
+  await page.keyboard.press('Control+a');
+  await page.keyboard.type('7');
+  await marked(false);
+  check('the field checks itself again when the error is gone', true);
+  await page.keyboard.type(' x');
+  await marked(true);
+  check('and again when one comes back', true);
+  await invalid.getByRole('button', { name: 'Errors fail the field', exact: true }).click();
+  await marked(false);
+  check('checkProblems off leaves the problems out of the validation', true);
+  await invalid.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.waitForFunction((el) => el.textContent === 'Saved.', await result.elementHandle());
+  check('and validate() passes', true);
 };

@@ -94,7 +94,14 @@ export default async ({ page, base, check }) => {
   check('a valid text clears the error', true);
   await typeAtEnd(validated, ' x');
   await page.waitForFunction((el) => el.hasAttribute('data-invalid'), await field.elementHandle());
-  check('the rule of the field shows its message', (await field.locator('.mx-field__message').textContent()) === 'Enter valid JSON.');
+  const found = await field.locator('.mx-field__message').textContent();
+  check('an error the language service found fails the field, with the error’s own message', /expected/i.test(found), found);
+  // A rule of the app's own still counts: valid JSON that is too long. The engine closes the quote typed first.
+  await validated.locator('.view-lines').click();
+  await page.keyboard.press('Control+a');
+  await page.keyboard.type(`"${'a'.repeat(205)}`);
+  await page.waitForFunction((el) => el.querySelector('.mx-field__message')?.textContent === 'Keep the settings under 200 characters.', await field.elementHandle());
+  check('a rule of the field shows its message once the text is valid JSON', true);
 
   check('the engine got its editor worker', workers.some((url) => /editor\.worker/.test(url)), workers.join(', '));
 

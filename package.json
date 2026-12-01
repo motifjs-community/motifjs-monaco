@@ -53,7 +53,7 @@
   },
   "peerDependencies": {
     "@motifx-community/design-system": "^0.1.0-beta.4",
-    "@motifx-community/ui": "^0.1.0-beta.23",
+    "@motifx-community/ui": "^0.1.0-beta.24",
     "@motifx/core": "^1.2.0-rc.31",
     "monaco-editor": "^0.58.0"
   },
@@ -61,7 +61,7 @@
     "@motifx-community/data": "0.1.0-beta.3",
     "@motifx-community/design-system": "0.1.0-beta.4",
     "@motifx-community/i18n": "0.1.0-beta.0",
-    "@motifx-community/ui": "0.1.0-beta.23",
+    "@motifx-community/ui": "0.1.0-beta.24",
     "@motifx/compiler": "1.2.0-rc.31",
     "@motifx/core": "1.2.0-rc.31",
     "@types/node": "^24.19.1",

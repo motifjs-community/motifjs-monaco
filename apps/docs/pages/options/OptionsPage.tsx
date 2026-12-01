@@ -17,6 +17,7 @@ const PROPS = [
   ['editorOptions', 'Bind<MonacoEditorOptions>', '—', "Any other option of the engine, as the engine's updateOptions takes them."],
   ['readOnly', 'Bind<boolean>', 'false', 'The text can be read, selected and copied, and not changed.'],
   ['enabled / disabled', 'Bind<boolean>', 'true', 'A disabled editor takes no typing and no Tab stop. A container that is disabled disables it too.'],
+  ['visible', 'Bind<boolean>', 'true', 'false hides the field. The editor and its text stay.'],
   ['tabStop', 'Bind<boolean>', 'true', 'false takes the editor out of the Tab order.'],
 ];
 
@@ -51,10 +52,11 @@ export default function OptionsPage() {
 
       <Section anchor="states" title="Read-only and disabled">
         <p>
-          A read-only editor keeps its Tab stop: its text can be read, selected and copied. A disabled one takes no typing and no Tab stop. An editor
-          inside a disabled container cannot be reached with the pointer, and takes no typing once focus arrives in it.
+          A read-only editor keeps its Tab stop: its text can be read, selected and copied. A disabled one takes no typing and no Tab stop, and is
+          drawn dimmed; an editor inside a disabled container is disabled with it, at once. <code>visible</code> hides the field and shows it again
+          with its text, its undo history and its place as they were.
         </p>
-        <Example title="Three states" code={statesSource}>
+        <Example title="Read-only, disabled, hidden" code={statesSource}>
           <States />
         </Example>
       </Section>

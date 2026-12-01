@@ -1,11 +1,14 @@
 import { ApiTable } from '../../shared/ApiTable';
 import { Example } from '../../shared/Example';
 import { Section } from '../../shared/Section';
+import Invalid from './examples/Invalid';
+import invalidSource from './examples/Invalid.tsx?raw';
 import Problems from './examples/Problems';
 import problemsSource from './examples/Problems.tsx?raw';
 
 const MEMBERS = [
   ['markers', 'Bind<readonly MonacoMarker[]>', 'The places the app marks. A function is followed; an array changed in place is read again on refresh().'],
+  ['checkProblems', 'Bind<boolean>', 'Whether an error among the problems makes the field invalid. The default is true.'],
   ['problems', 'readonly MonacoProblem[]', 'Every marker the text carries now. Empty before the engine is loaded. Not reactive.'],
   ['onProblemsChanged(e)', 'event', 'Occurs when the markers of the text change. e: { problems, errors, warnings, source }.'],
 ];
@@ -35,9 +38,24 @@ export default function ProblemsPage() {
           marker the text carries now, the app's own and the ones a language service found, and <code>onProblemsChanged</code> tells when they
           change. A problem's <code>owner</code> is <code>field</code> for the markers given, and the engine's name of the service for the others.
         </p>
-        <p>Problems do not make the field invalid by themselves: whether one does is for a rule of the field to say.</p>
         <Example title="The server's answer beside the engine's own" code={problemsSource}>
           <Problems />
+        </Example>
+      </Section>
+
+      <Section anchor="validation" title="Errors and validation">
+        <p>
+          An error among the problems makes the field invalid, with the error's own message: <code>validate()</code> fails, and so does a{' '}
+          <code>ValidationGroup</code> the field is in. This holds for the markers given and for what a language service found; warnings and notes
+          do not count. A field that was validated follows its problems from then on: it checks itself again when they change.{' '}
+          <code>checkProblems</code> set to <code>false</code> leaves the problems out of the validation.
+        </p>
+        <p>
+          A language service answers a little after the text changes: about half a second for the engine's own. A validation asked for inside that
+          time waits for the answer, up to 750 ms from the change. A text no service looks at is not waited for.
+        </p>
+        <Example title="A text that must be valid JSON" code={invalidSource}>
+          <Invalid />
         </Example>
       </Section>
 

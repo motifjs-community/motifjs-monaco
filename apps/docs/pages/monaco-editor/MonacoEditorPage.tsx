@@ -18,7 +18,9 @@ const PROPS = [
   ['label, labelMode, helpText, hint', 'see Field', '', 'The parts every field has.'],
   ['readOnly, required, size, variant, stretch', 'see Field', '', 'The states and the appearance every field has. stretch is on unless it is given.'],
   ['rules, error, validateOn, validationGroup', 'see Field', '', 'Validation works as it does for every field.'],
-  ['enabled / disabled, tabStop', 'see Options', '', 'A disabled editor takes no typing and no Tab stop.'],
+  ['markers, checkProblems', 'see Problems', '', 'The places the app marks, and whether an error in the text fails the field.'],
+  ['enabled / disabled, visible, tabStop', 'see Options', '', 'A disabled editor takes no typing and no Tab stop.'],
+  ['theme', 'see Theme', '', "A theme of the engine to show instead of the one made from the look."],
 ];
 
 const PROPERTIES = [
@@ -80,7 +82,8 @@ export default function MonacoEditorPage() {
       <Section anchor="validation" title="Validation">
         <p>
           The editor is validated as every field is: <code>required</code>, <code>rules</code>, an <code>error</code> from outside, alone or in a{' '}
-          <code>ValidationGroup</code>.
+          <code>ValidationGroup</code>. An error in the text itself fails the field too, with the error's own message: see{' '}
+          <a rel="router" href="/problems">Problems</a>.
         </p>
         <Example title="A required editor with a rule" code={validationSource}>
           <Validation />
@@ -90,8 +93,8 @@ export default function MonacoEditorPage() {
       <Section anchor="appearance" title="Appearance">
         <p>
           The label, the box and the line under it are the field's, and take the design language, the theme and the density of the page. The text
-          inside is drawn by the engine with one of its own themes, chosen from the theme of the page when the editor is created: light, dark or high
-          contrast. An editor already on the page keeps that theme when the page changes its own.
+          inside is drawn by the engine with a theme the field makes from the same look, and makes again when the look changes: see{' '}
+          <a rel="router" href="/theme">Theme</a>.
         </p>
       </Section>
 

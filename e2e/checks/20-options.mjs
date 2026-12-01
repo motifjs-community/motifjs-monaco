@@ -64,15 +64,35 @@ export default async ({ page, base, check }) => {
   await page.waitForFunction((el) => !el.hasAttribute('data-disabled'), await field.elementHandle());
   check('an editor enabled again is a Tab stop', (await input.getAttribute('tabindex')) === '0');
 
+  // A group that is disabled disables the editor in it at once: nothing has to reach the editor first.
+  const statesHost = states.locator('.mx-monaco-field__host');
   await toggle(states, 'Disable the group');
-  await page.waitForTimeout(200);
+  await page.waitForFunction((el) => el.getAttribute('tabindex') === '-1', await input.elementHandle());
+  check('an editor in a disabled group is no Tab stop, at once', true);
+  check('and says so to screen readers', (await statesHost.getAttribute('aria-disabled')) === 'true');
+  check('and is drawn dimmed', Number(await statesHost.evaluate((el) => getComputedStyle(el).opacity)) < 1);
   await input.evaluate((el) => el.focus());
   await page.keyboard.type('zzz');
   await page.waitForTimeout(200);
   check('an editor in a disabled group takes no typing', (await textOf(states)) === original);
   await toggle(states, 'Disable the group');
-  await page.waitForTimeout(200);
+  await page.waitForFunction((el) => el.getAttribute('tabindex') === '0', await input.elementHandle());
+  check('the group enabled again gives the editor back', !(await statesHost.getAttribute('aria-disabled')));
   await typeAtEnd(page, states, ' // ok');
   await shows(page, states, '// ok');
   check('an editor in a group enabled again takes typing', (await textOf(states)) === `${original} // ok`);
+
+  // Hidden and shown again: the same editor, with its text, laid out in its place. The kit takes a hidden control
+  // out of the page.
+  const width = await statesHost.evaluate((el) => el.getBoundingClientRect().width);
+  await toggle(states, 'Hide the editor');
+  await page.waitForFunction((el) => !el.querySelector('.mx-monaco-editor'), await states.elementHandle());
+  check('a hidden editor is out of the page', (await states.locator('.monaco-editor').count()) === 0);
+  await toggle(states, 'Hide the editor');
+  await page.waitForFunction(({ el, width }) => el.querySelector('.mx-monaco-field__host > .monaco-editor')?.getBoundingClientRect().width === width, { el: await states.elementHandle(), width });
+  check('shown again, the engine fills its place', true);
+  check('with the text it had', (await textOf(states)) === `${original} // ok`, await textOf(states));
+  await typeAtEnd(page, states, '!');
+  await shows(page, states, '// ok!');
+  check('and takes typing', true);
 };

@@ -14,6 +14,14 @@ function address(text: string): { toString(): string } {
   return { toString: () => text };
 }
 
+/** A theme as the engine takes one. */
+export interface FakeTheme {
+  base: string;
+  inherit: boolean;
+  rules: { token: string; foreground?: string; background?: string; fontStyle?: string }[];
+  colors: Record<string, string>;
+}
+
 /** A stand-in for the engine: jsdom cannot run the real one, which is checked in a browser (e2e). */
 export class FakeMonaco {
   readonly editors: FakeEditor[] = [];
@@ -49,9 +57,36 @@ export class FakeMonaco {
       this.markerListeners.add(listener);
       return { dispose: () => void this.markerListeners.delete(listener) };
     },
+    defineTheme: (name: string, data: FakeTheme): void => {
+      this.themes.set(name, data);
+    },
+    setTheme: (name: string): void => {
+      this.theme = name;
+      this.themeSets.push(name);
+    },
+    remeasureFonts: (): void => {
+      this.remeasured++;
+    },
   };
 
+  /** The themes defined, by name. */
+  readonly themes = new Map<string, FakeTheme>();
+  /** The theme the whole page shows: the one set last. */
+  theme = 'vs';
+  /** Every theme set, in order. */
+  readonly themeSets: string[] = [];
+  /** How many times the fonts were measured again. */
+  remeasured = 0;
+
+  /** The theme shown, when it is one that was defined. */
+  get shownTheme(): FakeTheme | undefined {
+    return this.themes.get(this.theme);
+  }
+
   readonly MarkerSeverity = { Hint: 1, Info: 2, Warning: 4, Error: 8 };
+
+  /** The engine's JSON service, as its full module carries it: its being here says that JSON texts are looked at. */
+  readonly json = {};
 
   readonly Uri = {
     file: (path: string) => address(`file:///${path.replace(/^\/+/, '')}`),

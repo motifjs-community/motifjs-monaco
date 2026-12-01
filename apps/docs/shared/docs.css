@@ -200,6 +200,31 @@
   color: var(--mx-color-fg-secondary);
 }
 
+/* The Theme page's example: a dark editor on any page. Every color the text is drawn with is given, so none is left
+   on a ground it was not meant for. */
+.docs-own-look {
+  --mx-monaco-editor-bg: var(--mx-color-ink-10);
+  --mx-monaco-editor-color: var(--mx-color-ivory-95);
+  --mx-monaco-editor-caret-color: var(--mx-color-ivory-95);
+  --mx-monaco-editor-selection-color: var(--mx-color-brass-light1);
+  --mx-monaco-editor-line-bg: var(--mx-color-fill-subtle-secondary);
+  --mx-monaco-editor-line-number-color: var(--mx-color-ivory-78);
+  --mx-monaco-editor-line-number-active-color: var(--mx-color-ivory-95);
+  --mx-monaco-editor-placeholder-color: var(--mx-color-ivory-78);
+  --mx-monaco-editor-link-color: var(--mx-color-brass-light1);
+  --mx-monaco-editor-piece-keyword-color: var(--mx-color-brass-light1);
+  --mx-monaco-editor-piece-constant-color: var(--mx-color-brass-light1);
+  --mx-monaco-editor-piece-tag-color: var(--mx-color-brass-light1);
+  --mx-monaco-editor-piece-text-color: var(--mx-color-jade-86);
+  --mx-monaco-editor-piece-number-color: var(--mx-color-lemon-84);
+  --mx-monaco-editor-piece-operator-color: var(--mx-color-ivory-78);
+  --mx-monaco-editor-piece-punct-color: var(--mx-color-ivory-78);
+  --mx-monaco-editor-piece-comment-color: var(--mx-color-ivory-78);
+  --mx-monaco-editor-piece-type-color: var(--mx-color-ivory-95);
+  --mx-monaco-editor-piece-name-color: var(--mx-color-ivory-95);
+  --mx-monaco-editor-piece-error-color: var(--mx-color-red-80);
+}
+
 .docs-problems {
   display: grid;
   gap: var(--mx-space-1);

@@ -1,0 +1,318 @@
+/* The fields of this package take their look from tokens (styles/tokens.css): each is handed to the field here as a
+   value of its own. The colors are registered as colors, so the browser gives each one computed (a token may be
+   written in any form CSS has for a color) and the field hands them to the engine as its theme; a color no token
+   gives stays transparent, and the engine keeps its own there. */
+@property --_monaco-editor-bg {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-selection-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-caret-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-line-bg {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-line-number-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-line-number-active-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-guide-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-guide-active-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-whitespace-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-placeholder-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-match-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-match-border-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-bracket-bg {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-bracket-border-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-link-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-widget-bg {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-widget-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-widget-border-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-widget-selected-bg {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-widget-selected-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-focus-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-scrollbar-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-scrollbar-hover-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-error-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-warning-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-info-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-inserted-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-removed-color {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-piece-keyword-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-piece-text-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-piece-number-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-piece-constant-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-piece-operator-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-piece-punct-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-piece-comment-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-piece-type-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-piece-name-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-piece-tag-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --_monaco-editor-piece-error-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
+@layer mx.components {
+  .mx-monaco-field {
+    --_monaco-editor-height: var(--mx-monaco-editor-height);
+    --_monaco-editor-font-family: var(--mx-monaco-editor-font-family);
+    --_monaco-editor-font-size: var(--mx-monaco-editor-font-size);
+    --_monaco-editor-line-height: var(--mx-monaco-editor-line-height);
+    --_monaco-editor-disabled-opacity: var(--mx-monaco-editor-disabled-opacity);
+    --_monaco-editor-selection-opacity: var(--mx-monaco-editor-selection-opacity);
+    --_monaco-editor-match-opacity: var(--mx-monaco-editor-match-opacity);
+    --_monaco-editor-diff-line-opacity: var(--mx-monaco-editor-diff-line-opacity);
+    --_monaco-editor-diff-mark-width: var(--mx-monaco-editor-diff-mark-width);
+    --_monaco-editor-bg: var(--mx-monaco-editor-bg);
+    --_monaco-editor-color: var(--mx-monaco-editor-color);
+    --_monaco-editor-selection-color: var(--mx-monaco-editor-selection-color);
+    --_monaco-editor-caret-color: var(--mx-monaco-editor-caret-color);
+    --_monaco-editor-line-bg: var(--mx-monaco-editor-line-bg);
+    --_monaco-editor-line-number-color: var(--mx-monaco-editor-line-number-color);
+    --_monaco-editor-line-number-active-color: var(--mx-monaco-editor-line-number-active-color);
+    --_monaco-editor-guide-color: var(--mx-monaco-editor-guide-color);
+    --_monaco-editor-guide-active-color: var(--mx-monaco-editor-guide-active-color);
+    --_monaco-editor-whitespace-color: var(--mx-monaco-editor-whitespace-color);
+    --_monaco-editor-placeholder-color: var(--mx-monaco-editor-placeholder-color);
+    --_monaco-editor-match-color: var(--mx-monaco-editor-match-color);
+    --_monaco-editor-match-border-color: var(--mx-monaco-editor-match-border-color);
+    --_monaco-editor-bracket-bg: var(--mx-monaco-editor-bracket-bg);
+    --_monaco-editor-bracket-border-color: var(--mx-monaco-editor-bracket-border-color);
+    --_monaco-editor-link-color: var(--mx-monaco-editor-link-color);
+    --_monaco-editor-widget-bg: var(--mx-monaco-editor-widget-bg);
+    --_monaco-editor-widget-color: var(--mx-monaco-editor-widget-color);
+    --_monaco-editor-widget-border-color: var(--mx-monaco-editor-widget-border-color);
+    --_monaco-editor-widget-selected-bg: var(--mx-monaco-editor-widget-selected-bg);
+    --_monaco-editor-widget-selected-color: var(--mx-monaco-editor-widget-selected-color);
+    --_monaco-editor-focus-color: var(--mx-monaco-editor-focus-color);
+    --_monaco-editor-scrollbar-color: var(--mx-monaco-editor-scrollbar-color);
+    --_monaco-editor-scrollbar-hover-color: var(--mx-monaco-editor-scrollbar-hover-color);
+    --_monaco-editor-error-color: var(--mx-monaco-editor-error-color);
+    --_monaco-editor-warning-color: var(--mx-monaco-editor-warning-color);
+    --_monaco-editor-info-color: var(--mx-monaco-editor-info-color);
+    --_monaco-editor-inserted-color: var(--mx-monaco-editor-inserted-color);
+    --_monaco-editor-removed-color: var(--mx-monaco-editor-removed-color);
+    --_monaco-editor-piece-keyword-color: var(--mx-monaco-editor-piece-keyword-color);
+    --_monaco-editor-piece-text-color: var(--mx-monaco-editor-piece-text-color);
+    --_monaco-editor-piece-number-color: var(--mx-monaco-editor-piece-number-color);
+    --_monaco-editor-piece-constant-color: var(--mx-monaco-editor-piece-constant-color);
+    --_monaco-editor-piece-operator-color: var(--mx-monaco-editor-piece-operator-color);
+    --_monaco-editor-piece-punct-color: var(--mx-monaco-editor-piece-punct-color);
+    --_monaco-editor-piece-comment-color: var(--mx-monaco-editor-piece-comment-color);
+    --_monaco-editor-piece-type-color: var(--mx-monaco-editor-piece-type-color);
+    --_monaco-editor-piece-name-color: var(--mx-monaco-editor-piece-name-color);
+    --_monaco-editor-piece-tag-color: var(--mx-monaco-editor-piece-tag-color);
+    --_monaco-editor-piece-error-color: var(--mx-monaco-editor-piece-error-color);
+  }
+
+  /* The engine sizes its text itself: the font is written here so the field can read it as the browser computed it. */
+  .mx-monaco-field__host {
+    font-family: var(--_monaco-editor-font-family);
+    font-size: var(--_monaco-editor-font-size);
+    line-height: var(--_monaco-editor-line-height);
+  }
+
+  .mx-monaco-field__host[aria-disabled='true'] {
+    opacity: var(--_monaco-editor-disabled-opacity);
+  }
+
+  /* The characters that changed in a line of a diff are underlined, not filled: the line already has its ground, and
+     a second fill under the text would take the contrast of its colors away. */
+  .mx-monaco-field__host .char-insert {
+    box-shadow: inset 0 calc(-1 * var(--_monaco-editor-diff-mark-width)) 0 var(--_monaco-editor-inserted-color);
+  }
+
+  .mx-monaco-field__host .char-delete {
+    box-shadow: inset 0 calc(-1 * var(--_monaco-editor-diff-mark-width)) 0 var(--_monaco-editor-removed-color);
+  }
+}

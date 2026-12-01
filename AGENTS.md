@@ -60,22 +60,44 @@ Full rules: <https://motifjs.com/llms.txt>
   `editorOptions`, then the props given, then what the field decides itself (`readOnly`, `domReadOnly`, `tabIndex`,
   `ariaLabel`, `ariaRequired`). A prop not given writes nothing: the engine's default stays. Every property that
   changes one of them calls `applyOptions()`; the engine compares.
-- **Whether the field can be used is read, never followed.** The kit tells a control only of its own `enabled`
-  (`observeProperty`); a container disabled later is learned when focus arrives in the engine's text
-  (`onDidFocusEditorText`), where `isEnabled` is read untracked and the options are handed over again.
-- **The engine has one theme for the whole page.** Today it is chosen from the page's theme when an editor is created
-  (`monaco/engine-theme.ts`); an editor already shown does not follow a later change.
+- **Whether the field can be used is told by the kit, never followed.** `Control.isEnabledChanged` is called for the
+  field's own `enabled` and for a container's: there the options are handed over again (`isEnabled` read untracked)
+  and the host is marked `aria-disabled`. It can run from the constructor.
+- **The engine's theme is made from the field's tokens.** `styles/tokens.css` declares the public tokens
+  (`--mx-monaco-editor-*`, each from a design system token), `monacofield/monacofield.css` hands them to the field as
+  registered colors (`@property`, so the browser gives each one computed, whatever form the token was written in),
+  and the field reads them with the kit's `styleOf`: once before the editor is made, then in a `measure` round on
+  every `onLookChange`, on a change of the system's theme and on `refresh()`. `monaco/look-theme.ts` turns what was
+  read into a theme (`inherit: false`: no color of the engine's built-in themes reaches the text) and sets it. No
+  color is written in TS, and nothing is read from the engine's own elements.
+- **The engine has one theme for the whole page.** The look read last is the one every editor shows; a theme is
+  defined once per look (`showLook`). The `theme` prop names a theme of the engine to show instead.
+- **A new color is a token first.** Add it to `tokens.css`, to `monacofield.css` (the `@property` and the slot), to
+  `LOOK_COLORS` in `monaco/editor-look.ts` and to the map in `look-theme.ts`, and to the table on the Theme page.
+  Text on a changed line of a diff keeps its contrast because the line's ground is faint and the changed characters
+  are underlined, not filled: measure with `npm run e2e` (axe, light and dark) before changing either.
+- **An error in the text fails the field** (`builtInRules()`), with the error's message. The language services answer
+  about half a second after a change and tell nothing when they find nothing new, so the check waits for their
+  answer up to `SETTLE` after the last change, and only for a text a service looks at. A validation that waits reads
+  the problems itself: starting another one from the marker event would end first and let the waiting one answer
+  with the old result (`checking`). Once validated, the field validates again when its problems change.
+- **The engine reads its own texts as it loads** (`monaco/engine-language.ts`): the language is the kit's
+  `uiLocale.locale` at that moment, and a later change shows after the page is loaded again.
 - **Tests of the community packages run through Vite** (`test.server.deps.inline`): the design system's build imports
   its files without extensions, which Node alone cannot load.
-- **CSS sits in `@layer mx.components`** and only lays out; the app imports it after the kit's styles.
+- **CSS sits in `@layer mx.components`**: the tokens, the slots of the field and the layout. The app imports it
+  after the kit's styles. Stylelint takes no literal color: a value is a token.
 
 ## Where to look
 
-- `src/components/monacofield/` — `MonacoField`, the base: the host part, loading, the options, the methods, dispose.
+- `src/components/monacofield/` — `MonacoField`, the base: the host part, loading, the options, the look and the
+  theme, the problems in the validation, the methods, dispose; `monacofield.css`, the slots of the tokens.
 - `src/components/monacoeditor/` — `MonacoEditor`, its props, its test, and the CSS of the fields.
 - `src/components/monacodiffeditor/` — `MonacoDiffEditor`: it makes the two texts itself and disposes them, since
   the engine's editor of two texts leaves them to whoever made them.
-- `src/monaco/` — the engine's side: `load-monaco.ts` (the shared, replaceable loader), `engine-theme.ts`, the types.
+- `src/monaco/` — the engine's side: `load-monaco.ts` (the shared, replaceable loader), `engine-language.ts`,
+  `editor-look.ts` and `look-theme.ts` (the look read and the theme made from it), `color.ts`, the types.
+- `src/styles/` — `tokens.css` (the public tokens) and `index.css`, the list the build assembles.
 - `tests/fakes/` — the stand-in engine; `tests/helpers.ts` — `mountHost`, `settled`, `trackComponents`.
 - `apps/docs/` — the docs site: `main.tsx`, `app/routes.ts`, `app/pages.ts`, `layout/DocsLayout.tsx`,
   `pages/<id>/<Name>Page.tsx`, `shared/`.

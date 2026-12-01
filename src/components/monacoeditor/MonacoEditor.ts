@@ -1,6 +1,5 @@
 import type { Bind, IBaseProp } from '@motifx/core';
 import type { editor } from 'monaco-editor';
-import { engineTheme } from '../../monaco/engine-theme';
 import type { MonacoApi } from '../../monaco/monaco-api';
 import type { MonacoEditorOptions } from '../../monaco/monaco-editor-options';
 import type { StandaloneEditor } from '../../monaco/standalone-editor';
@@ -91,7 +90,6 @@ export class MonacoEditor extends MonacoField<StandaloneEditor, MonacoEditorOpti
     const editor = monaco.editor.create(host, {
       ...options,
       ...(path === undefined ? { value: this.peekValue(), language: this.peekProperty<string>('language') ?? 'plaintext' } : { model: this.textOf(monaco, path) }),
-      theme: engineTheme(),
     });
     // The text made from a value has no path: it is the field's to dispose, like the ones it makes for a path.
     const first = editor.getModel();
@@ -103,6 +101,7 @@ export class MonacoEditor extends MonacoField<StandaloneEditor, MonacoEditorOpti
       this.queueText();
     }
     editor.onDidChangeModelContent(() => {
+      this.textChanged();
       if (parts.writing) return;
       parts.committing = true;
       try {
@@ -190,6 +189,7 @@ export class MonacoEditor extends MonacoField<StandaloneEditor, MonacoEditorOpti
         parts.writing = false;
       }
       editor.restoreViewState(parts.views.get(String(wanted.uri)) ?? null);
+      this.textChanged();
       this.renderLanguage();
       this.renderMarkers();
     }

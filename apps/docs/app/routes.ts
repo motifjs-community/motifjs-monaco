@@ -10,6 +10,7 @@ const LOAD: Record<PageId, () => Promise<unknown>> = {
   options: () => import('../pages/options/OptionsPage'),
   commands: () => import('../pages/commands/CommandsPage'),
   problems: () => import('../pages/problems/ProblemsPage'),
+  theme: () => import('../pages/theme/ThemePage'),
 };
 
 /** One layout; every page is loaded when it is first opened. */

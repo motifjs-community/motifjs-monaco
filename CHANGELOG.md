@@ -21,6 +21,8 @@ Needs `@motifx/core` 1.2.0-rc.31, `@motifx-community/ui` 0.1.0-beta.23 and `mona
 - `format()`, `insertText()`, `selectAll()`, `undo()`, `redo()` and `runAction()`.
 - A disabled editor takes no typing and no Tab stop, also when a container that holds it is disabled; `tabStop`;
   `focused`; the engine's text area says when the field is required.
+- `markers`: places in the text the app marks as errors, warnings or notes. `problems` and `onProblemsChanged`: every
+  marker the text carries, the ones the engine's language services found as well.
 - `MonacoField`: the base of the fields of this package.
 - `MonacoDiffEditor`: two texts and what differs between them. `original` is the text compared with, the value is the
   changed text; `sideBySide`, `originalLabel`, `onDiffUpdated`, `changeCount`, `goToNextChange()` and

@@ -22,6 +22,19 @@ export class FakeModel {
     return this.text;
   }
 
+  private static made = 0;
+
+  /** The address of the text, as the engine names a text made without one. */
+  readonly uri = { text: `inmemory://model/${++FakeModel.made}`, toString(): string { return this.text; } };
+
+  getLineCount(): number {
+    return this.text.split('\n').length;
+  }
+
+  getLineMaxColumn(line: number): number {
+    return this.text.split('\n')[line - 1].length + 1;
+  }
+
   private readonly fullRange = {};
 
   getFullModelRange(): object {

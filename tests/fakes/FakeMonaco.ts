@@ -26,7 +26,25 @@ export class FakeMonaco {
       this.models.push(model);
       return model;
     },
+    setModelMarkers: (model: FakeModel, owner: string, markers: object[]): void => {
+      const address = String(model.uri);
+      this.markers = this.markers.filter((marker) => !(marker.address === address && marker.owner === owner));
+      this.markers.push(...markers.map((marker) => ({ ...marker, owner, address, resource: model.uri })));
+      for (const listener of [...this.markerListeners]) listener([model.uri]);
+    },
+    getModelMarkers: (filter: { resource: object }): object[] => this.markers.filter((marker) => marker.address === String(filter.resource)),
+    onDidChangeMarkers: (listener: (texts: object[]) => void): { dispose(): void } => {
+      this.markerListeners.add(listener);
+      return { dispose: () => void this.markerListeners.delete(listener) };
+    },
   };
+
+  readonly MarkerSeverity = { Hint: 1, Info: 2, Warning: 4, Error: 8 };
+
+  /** Every marker set, on any text, by any owner. */
+  markers: ({ owner: string; address: string } & Record<string, unknown>)[] = [];
+  /** Who hears the markers change; empty once every field is gone. */
+  readonly markerListeners = new Set<(texts: object[]) => void>();
 
   /** The editors of two texts made so far. */
   readonly diffEditors: FakeDiffEditor[] = [];

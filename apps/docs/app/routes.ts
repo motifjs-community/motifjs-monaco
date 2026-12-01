@@ -8,6 +8,7 @@ const LOAD: Record<PageId, () => Promise<unknown>> = {
   diff: () => import('../pages/diff/DiffPage'),
   options: () => import('../pages/options/OptionsPage'),
   commands: () => import('../pages/commands/CommandsPage'),
+  problems: () => import('../pages/problems/ProblemsPage'),
 };
 
 /** One layout; every page is loaded when it is first opened. */

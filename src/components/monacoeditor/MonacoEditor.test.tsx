@@ -5,6 +5,7 @@ import { FakeMonaco } from '../../../tests/fakes/FakeMonaco';
 import { mountHost, settled, trackComponents } from '../../../tests/helpers';
 import { setMonacoLoader } from '../../monaco/load-monaco';
 import type { MonacoLoader } from '../../monaco/monaco-loader';
+import type { MonacoMarker } from '../../monaco/monaco-marker';
 import { MonacoEditor } from './MonacoEditor';
 
 // Checked by the compiler only: the engine's editor-only entry gives what a loader must.
@@ -221,6 +222,43 @@ describe('MonacoEditor', () => {
     field.undo();
     field.redo();
     expect(editor.triggered).toEqual(['undo', 'redo']);
+  });
+
+  it('marks the places given, filling in what is left out', async () => {
+    const state = reactive({ markers: [{ message: 'Unknown column', startLineNumber: 2 }] as MonacoMarker[] });
+    const field = await place(new MonacoEditor({ value: 'select x\nfrom t', markers: () => state.markers }));
+    const own = () => monaco.markers.map(({ message, severity, startLineNumber, startColumn, endLineNumber, endColumn, source }) => ({ message, severity, startLineNumber, startColumn, endLineNumber, endColumn, source }));
+    expect(own()).toEqual([{ message: 'Unknown column', severity: 8, startLineNumber: 2, startColumn: 1, endLineNumber: 2, endColumn: 7, source: undefined }]);
+    state.markers = [{ message: 'Slow', severity: 'warning', startLineNumber: 1, startColumn: 8, endColumn: 9, source: 'server' }, { message: 'Past the end', startLineNumber: 9 }];
+    await settled();
+    expect(own()).toEqual([
+      { message: 'Slow', severity: 4, startLineNumber: 1, startColumn: 8, endLineNumber: 1, endColumn: 9, source: 'server' },
+      { message: 'Past the end', severity: 8, startLineNumber: 2, startColumn: 1, endLineNumber: 2, endColumn: 7, source: undefined },
+    ]);
+    field.markers = [];
+    expect(monaco.markers).toEqual([]);
+  });
+
+  it('reports the problems of its text: its own markers and the ones a language service found', async () => {
+    const heard: { errors: number; warnings: number; owners: string[] }[] = [];
+    const field = await place(new MonacoEditor({ value: '{', language: 'json', onProblemsChanged: (e) => heard.push({ errors: e.errors, warnings: e.warnings, owners: e.problems.map((p) => p.owner) }) }));
+    const other = await place(new MonacoEditor({ value: 'x' }));
+    const [model, otherModel] = monaco.editors.map((editor) => editor.model);
+    expect(field.problems).toEqual([]);
+    heard.length = 0;
+    monaco.editor.setModelMarkers(model, 'json', [{ message: 'Expected }', severity: 8, startLineNumber: 1, startColumn: 2, endLineNumber: 1, endColumn: 2 }]);
+    field.markers = [{ message: 'Too short', severity: 'warning', startLineNumber: 1 }];
+    // Markers of another text are not this field's news.
+    monaco.editor.setModelMarkers(otherModel, 'json', [{ message: 'Elsewhere', severity: 8, startLineNumber: 1, startColumn: 1, endLineNumber: 1, endColumn: 2 }]);
+    expect(heard).toEqual([
+      { errors: 1, warnings: 0, owners: ['json'] },
+      { errors: 1, warnings: 1, owners: ['json', 'field'] },
+    ]);
+    expect(field.problems.map((p) => [p.owner, p.severity, p.message])).toEqual([['json', 'error', 'Expected }'], ['field', 'warning', 'Too short']]);
+    expect(other.problems.map((p) => p.message)).toEqual(['Elsewhere']);
+    await field.dispose();
+    await other.dispose();
+    expect(monaco.markerListeners.size).toBe(0);
   });
 
   it('says whether the text has focus', async () => {

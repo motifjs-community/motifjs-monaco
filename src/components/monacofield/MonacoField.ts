@@ -2,10 +2,14 @@ import { Component, Emitter, errorHandler, untracked, type Bind, type ComponentB
 import { Field, parseAccessKey } from '@motifx-community/ui';
 import { loadMonaco } from '../../monaco/load-monaco';
 import type { MonacoApi } from '../../monaco/monaco-api';
+import { toMarkerData, toProblem } from '../../monaco/markers';
 import type { MonacoEditorOptions } from '../../monaco/monaco-editor-options';
+import type { MonacoMarker } from '../../monaco/monaco-marker';
+import type { MonacoProblem } from '../../monaco/monaco-problem';
 import type { StandaloneEditor } from '../../monaco/standalone-editor';
 import type { EditorCreatedEventArgs } from './editor-created-event-args';
 import type { MonacoFieldProps } from './monaco-field-props';
+import type { ProblemsChangedEventArgs } from './problems-changed-event-args';
 
 const OPTIONS = ['placeholder', 'lineNumbers', 'minimap', 'wordWrap', 'tabSize', 'editorOptions'] as const;
 
@@ -16,6 +20,8 @@ const HEIGHT: string = '--_monaco-editor-height';
 
 const PARTS = Symbol('mx.monaco-field');
 
+let fields = 0;
+
 interface Parts<TEditor> {
   /** The part the engine draws into. */
   readonly host: Component<HTMLDivElement>;
@@ -24,6 +30,11 @@ interface Parts<TEditor> {
   /** Whoever waits for the editor (`whenReady`). */
   waiting: ((editor: TEditor) => void)[];
   readonly created: Emitter<EditorCreatedEventArgs<TEditor>>;
+  /** The engine's name for the markers this field sets: its own, so the markers of two fields do not mix. */
+  readonly markerOwner: string;
+  readonly problemsChanged: Emitter<ProblemsChangedEventArgs>;
+  /** Stops hearing the engine's markers change. */
+  stopMarkers: (() => void) | null;
 }
 
 /**
@@ -40,9 +51,12 @@ export abstract class MonacoField<TEditor, TOptions extends MonacoEditorOptions,
     if (own.stretch === undefined) this.stretch = true;
     this.observeProperty<string | undefined>('height', (height) => this.style({ [HEIGHT]: height ?? '' }));
     for (const name of [...OPTIONS, ...DECIDING]) this.observeProperty(name, () => this.applyOptions());
+    this.observeProperty('markers', () => this.renderMarkers());
     if (own.height !== undefined) this.bindProperty('height', own.height);
     for (const name of OPTIONS) if (own[name] !== undefined) this.bindProperty(name, own[name]);
+    if (own.markers !== undefined) this.bindProperty('markers', own.markers);
     if (own.onEditorCreated) this.onEditorCreated(own.onEditorCreated);
+    if (own.onProblemsChanged) this.onProblemsChanged(own.onProblemsChanged);
     this.motif.setDisposable(() => this.disposeField());
   }
 
@@ -93,6 +107,27 @@ export abstract class MonacoField<TEditor, TOptions extends MonacoEditorOptions,
   }
   set editorOptions(value: Bind<TOptions>) {
     this.assignProperty('editorOptions', value);
+  }
+  get markers(): readonly MonacoMarker[] {
+    return this.getProperty<readonly MonacoMarker[] | undefined>('markers') ?? [];
+  }
+  set markers(value: Bind<readonly MonacoMarker[]>) {
+    this.assignProperty('markers', value);
+  }
+
+  /**
+   * Every marker the text carries now: the ones given in `markers`, and the ones the engine's language services
+   * found. Empty before the engine is loaded. This is not reactive: see `onProblemsChanged`.
+   */
+  get problems(): readonly MonacoProblem[] {
+    const { monaco, markerOwner } = this.fieldParts;
+    const model = this.textEditor?.getModel();
+    if (!monaco || !model) return [];
+    return monaco.editor.getModelMarkers({ resource: model.uri }).map((marker) => toProblem(monaco, marker, markerOwner));
+  }
+
+  get onProblemsChanged(): MotifEvent<ProblemsChangedEventArgs> {
+    return this.fieldParts.problemsChanged.event;
   }
 
   /** The engine's editor, once the engine is loaded and the field is in the page; `null` before that and after dispose. */
@@ -167,10 +202,11 @@ export abstract class MonacoField<TEditor, TOptions extends MonacoEditorOptions,
     this.textEditor?.trigger('api', 'redo', null);
   }
 
-  /** Re-reads your data after it has been changed in place: the field's buttons, and `editorOptions`. */
+  /** Re-reads your data after it has been changed in place: the field's buttons, `editorOptions` and `markers`. */
   override refresh(): void {
     super.refresh();
     this.applyOptions();
+    this.renderMarkers();
   }
 
   override onMounted(): void {
@@ -251,6 +287,15 @@ export abstract class MonacoField<TEditor, TOptions extends MonacoEditorOptions,
     if (editor) this.updateEngine(editor, this.engineOptions());
   }
 
+  /** Sets the markers given on the text the field holds now; nothing before there is an editor. */
+  protected renderMarkers(): void {
+    const { monaco, markerOwner } = this.fieldParts;
+    const model = this.textEditor?.getModel();
+    if (!monaco || !model) return;
+    const given = this.peekProperty<readonly MonacoMarker[]>('markers') ?? [];
+    monaco.editor.setModelMarkers(model, markerOwner, given.map((marker) => toMarkerData(monaco, model, marker)));
+  }
+
   private get fieldParts(): Parts<TEditor> {
     const self = this as unknown as { [PARTS]?: Parts<TEditor> };
     return (self[PARTS] ??= this.createFieldParts());
@@ -260,7 +305,7 @@ export abstract class MonacoField<TEditor, TOptions extends MonacoEditorOptions,
     const host = new Component<HTMLDivElement>('div');
     host.class.add('mx-monaco-field__host');
     host.attr.add({ role: 'group' });
-    return { host, monaco: null, editor: null, waiting: [], created: new Emitter() };
+    return { host, monaco: null, editor: null, waiting: [], created: new Emitter(), markerOwner: `mx-monaco-field-${++fields}`, problemsChanged: new Emitter(), stopMarkers: null };
   }
 
   private engineLoaded(monaco: MonacoApi): void {
@@ -270,17 +315,36 @@ export abstract class MonacoField<TEditor, TOptions extends MonacoEditorOptions,
     parts.editor = editor;
     // What holds the field may have been disabled since: known for certain when focus arrives.
     this.textEditorOf(editor).onDidFocusEditorText(() => this.applyOptions());
+    this.renderMarkers();
+    const heard = monaco.editor.onDidChangeMarkers((changed) => this.markersChanged(changed.map(String)));
+    parts.stopMarkers = () => heard.dispose();
     for (const done of parts.waiting.splice(0)) done(editor);
     parts.created.fire({ editor, monaco, source: this });
+  }
+
+  /** The engine's markers changed on the texts named: told on when this field's text is one of them. */
+  private markersChanged(texts: readonly string[]): void {
+    const model = this.textEditor?.getModel();
+    if (!model || !texts.includes(String(model.uri))) return;
+    const problems = this.problems;
+    this.fieldParts.problemsChanged.fire({
+      problems,
+      errors: problems.filter((problem) => problem.severity === 'error').length,
+      warnings: problems.filter((problem) => problem.severity === 'warning').length,
+      source: this,
+    });
   }
 
   private disposeField(): void {
     const parts = this.fieldParts;
     const editor = parts.editor;
+    parts.stopMarkers?.();
+    parts.stopMarkers = null;
     parts.editor = null;
-    parts.monaco = null;
     parts.waiting.length = 0;
     parts.created.dispose();
+    parts.problemsChanged.dispose();
     if (editor) this.disposeEngine(editor);
+    parts.monaco = null;
   }
 }

@@ -1,6 +1,6 @@
 # MonacoEditor
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 A code editor as a field: the Monaco editor in the box of a field, with the label, the help line and the validation every field of the kit has. The value is the text.
 

@@ -1,6 +1,6 @@
 {
   "name": "@motifx-community/monaco",
-  "version": "0.0.0",
+  "version": "0.1.0-beta.0",
   "description": "Monaco code editor for MotifJS (@motifx/core), as a field of @motifx-community/ui",
   "keywords": [
     "motifjs",

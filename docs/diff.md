@@ -1,6 +1,6 @@
 # MonacoDiffEditor
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 Two texts and what differs between them, as a field. `original` is the text compared with; the value is the changed text, which the user edits and `x-model` binds.
 

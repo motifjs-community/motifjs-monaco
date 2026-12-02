@@ -1,6 +1,6 @@
 # @motifx-community/monaco
 
-> Monaco code editor for MotifJS (@motifx/core), as a field of @motifx-community/ui. Version 0.0.0: a preview, its API may still change before 1.0.
+> Monaco code editor for MotifJS (@motifx/core), as a field of @motifx-community/ui. Version 0.1.0-beta.0: a preview, its API may still change before 1.0.
 
 `MonacoEditor` extends the kit's `Field<string>`: the label, the box, the value, `x-model` and validation are the kit's, and the `monaco-editor` engine draws the text inside. Built on MotifJS (`@motifx/core`): a component is an object, made in JSX or with `new`, whose every prop takes a value or a function (`Bind<T>`).
 
@@ -126,7 +126,7 @@ markers and problems, and the theme made from the design system's tokens.
 
 # @motifx-community/monaco
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 The Monaco code editor for MotifJS, as a field of `@motifx-community/ui`: it is labelled, bound, validated and laid out like every other editor of the kit.
 
@@ -215,7 +215,7 @@ The engine also reads its own texts, such as its menus and its find box, once, a
 
 # MonacoEditor
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 A code editor as a field: the Monaco editor in the box of a field, with the label, the help line and the validation every field of the kit has. The value is the text.
 
@@ -413,7 +413,7 @@ The label, the box and the line under it are the field's, and take the design la
 
 # Several documents
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 One editor can show one document of several. Each `path` is a text of its own in the engine: it keeps its content, its undo history, and the caret, the selection and the scroll position the user left it with.
 
@@ -468,7 +468,7 @@ The texts the field makes go with it when it is disposed. A text the engine alre
 
 # MonacoDiffEditor
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 Two texts and what differs between them, as a field. `original` is the text compared with; the value is the changed text, which the user edits and `x-model` binds.
 
@@ -571,7 +571,7 @@ export default function ReadOnly() {
 
 # Options and states
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 The engine has several hundred options. The ones most forms change have a prop of their own; every other one goes through `editorOptions`. An option that is not given is left to the engine.
 
@@ -702,7 +702,7 @@ export default function States() {
 
 # Commands and the engine
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 The field has methods for what an app's own toolbar does. Everything else the engine can do is reached through its editor, which the field hands over when it is created.
 
@@ -819,7 +819,7 @@ editor.revealLineInCenter(120);
 
 # Markers and problems
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 A place in the text can carry a marker: an error, a warning or a note, underlined in the text and shown in the overview beside it. The app gives its own markers; the language services of the engine add theirs.
 
@@ -947,7 +947,7 @@ A `MonacoProblem` has the same fields, all of them filled in, and `owner`.
 
 # Theme and tokens
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 The engine draws the text with a theme of its own. The field makes that theme from the look of the place it stands in: the colors and the font come from tokens, the same way the kit's own fields take theirs.
 

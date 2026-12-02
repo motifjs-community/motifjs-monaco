@@ -1,6 +1,6 @@
 # @motifx-community/monaco
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 The Monaco code editor for MotifJS, as a field of `@motifx-community/ui`: it is labelled, bound, validated and laid out like every other editor of the kit.
 

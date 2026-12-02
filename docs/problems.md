@@ -1,6 +1,6 @@
 # Markers and problems
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 A place in the text can carry a marker: an error, a warning or a note, underlined in the text and shown in the overview beside it. The app gives its own markers; the language services of the engine add theirs.
 

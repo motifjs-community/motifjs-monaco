@@ -6,7 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
-Needs `@motifx/core` 1.2.0-rc.31, `@motifx-community/ui` 0.1.0-beta.24, `@motifx-community/design-system` 0.1.0-beta.4
+## [0.1.0-beta.0] - 2026-12-02
+
+The first release. Needs `@motifx/core` 1.2.0-rc.31, `@motifx-community/ui` 0.1.0-beta.24, `@motifx-community/design-system` 0.1.0-beta.4
 and `monaco-editor` 0.58.
 
 ### Added

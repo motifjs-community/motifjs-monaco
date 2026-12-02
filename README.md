@@ -1,5 +1,6 @@
 # @motifx-community/monaco
 
+[![npm](https://img.shields.io/npm/v/@motifx-community/monaco/beta?label=npm%20%40beta)](https://www.npmjs.com/package/@motifx-community/monaco)
 [![CI](https://github.com/motifjs-community/motifjs-monaco/actions/workflows/ci.yml/badge.svg)](https://github.com/motifjs-community/motifjs-monaco/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -7,7 +8,7 @@ The Monaco code editor for **MotifJS** (`@motifx/core`), as a field of
 [`@motifx-community/ui`](https://github.com/motifjs-community/motifjs-ui). `MonacoEditor` is labelled, bound, validated
 and laid out like every other editor of the kit; the text inside is edited by the `monaco-editor` engine.
 
-> **In development**: not published yet. The API may change before the first release.
+> **Preview** (`beta`): usable, and its API may still change before 1.0.
 
 ## Install
 

@@ -1,6 +1,6 @@
 # Several documents
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 One editor can show one document of several. Each `path` is a text of its own in the engine: it keeps its content, its undo history, and the caret, the selection and the scroll position the user left it with.
 

@@ -1,6 +1,6 @@
 # Commands and the engine
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 The field has methods for what an app's own toolbar does. Everything else the engine can do is reached through its editor, which the field hands over when it is created.
 

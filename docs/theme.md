@@ -1,6 +1,6 @@
 # Theme and tokens
 
-> @motifx-community/monaco 0.0.0
+> @motifx-community/monaco 0.1.0-beta.0
 
 The engine draws the text with a theme of its own. The field makes that theme from the look of the place it stands in: the colors and the font come from tokens, the same way the kit's own fields take theirs.
 

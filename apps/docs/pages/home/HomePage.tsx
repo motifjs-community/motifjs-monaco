@@ -3,7 +3,10 @@ import { Rich } from '../../shared/Rich';
 import { Section } from '../../shared/Section';
 import workersSource from '../../app/monaco-workers.ts?raw';
 
-const INSTALL = 'npm i @motifx/core @motifx-community/ui @motifx-community/monaco monaco-editor';
+const INSTALL = `
+npm i @motifx/core@next @motifx-community/ui@beta @motifx-community/monaco monaco-editor
+npm i -D @motifx/compiler@next
+`;
 
 const STYLES = `
 import '@motifx-community/ui/styles.css';

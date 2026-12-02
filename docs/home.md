@@ -9,7 +9,8 @@ The Monaco code editor for MotifJS, as a field of `@motifx-community/ui`: it is 
 The kit and the editor engine are peer dependencies: the app holds one copy of each, and chooses the version of the engine.
 
 ```tsx
-npm i @motifx/core @motifx-community/ui @motifx-community/monaco monaco-editor
+npm i @motifx/core@next @motifx-community/ui@beta @motifx-community/monaco monaco-editor
+npm i -D @motifx/compiler@next
 ```
 
 The styles of the package come after the kit's:

@@ -1,6 +1,6 @@
 {
   "name": "@motifx-community/monaco",
-  "version": "0.1.0-beta.0",
+  "version": "0.1.0-beta.1",
   "description": "Monaco code editor for MotifJS (@motifx/core), as a field of @motifx-community/ui",
   "keywords": [
     "motifjs",
@@ -64,17 +64,17 @@
   },
   "peerDependencies": {
     "@motifx-community/design-system": "^0.1.0-beta.4",
-    "@motifx-community/ui": "^0.1.0-beta.24",
-    "@motifx/core": "^1.2.0-rc.31",
+    "@motifx-community/ui": "^0.1.0-beta.29",
+    "@motifx/core": "^2.0.0",
     "monaco-editor": "^0.58.0"
   },
   "devDependencies": {
-    "@motifx-community/data": "0.1.0-beta.3",
+    "@motifx-community/data": "0.1.0-beta.6",
     "@motifx-community/design-system": "0.1.0-beta.4",
-    "@motifx-community/i18n": "0.1.0-beta.0",
-    "@motifx-community/ui": "0.1.0-beta.24",
-    "@motifx/compiler": "1.2.0-rc.32",
-    "@motifx/core": "1.2.0-rc.32",
+    "@motifx-community/i18n": "0.1.0-beta.1",
+    "@motifx-community/ui": "0.1.0-beta.29",
+    "@motifx/compiler": "2.0.0",
+    "@motifx/core": "2.0.0",
     "@types/node": "^24.19.1",
     "axe-core": "^4.14.1",
     "jsdom": "^30.1.2",

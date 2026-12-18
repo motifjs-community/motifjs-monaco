@@ -1,6 +1,6 @@
 # Options and states
 
-> @motifx-community/monaco 0.1.0-beta.0
+> @motifx-community/monaco 0.1.0-beta.1
 
 The engine has several hundred options. The ones most forms change have a prop of their own; every other one goes through `editorOptions`. An option that is not given is left to the engine.
 

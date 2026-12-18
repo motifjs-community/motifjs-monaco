@@ -4,8 +4,8 @@ import { Section } from '../../shared/Section';
 import workersSource from '../../app/monaco-workers.ts?raw';
 
 const INSTALL = `
-npm i @motifx/core@next @motifx-community/ui@beta @motifx-community/monaco monaco-editor
-npm i -D @motifx/compiler@next
+npm i @motifx/core @motifx-community/ui@beta @motifx-community/monaco monaco-editor
+npm i -D @motifx/compiler
 `;
 
 const STYLES = `

@@ -13,8 +13,8 @@ and laid out like every other editor of the kit; the text inside is edited by th
 ## Install
 
 ```sh
-npm i @motifx/core@next @motifx-community/ui@beta @motifx-community/monaco monaco-editor
-npm i -D @motifx/compiler@next
+npm i @motifx/core @motifx-community/ui@beta @motifx-community/monaco monaco-editor
+npm i -D @motifx/compiler
 ```
 
 The kit and the editor engine are peer dependencies: the app holds one copy of each and chooses the version of the
